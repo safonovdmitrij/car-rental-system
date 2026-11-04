@@ -50,7 +50,7 @@
 
 | OP / метод і URI після префікса | Шлях | Query | Тіло | Успішна відповідь | HTTP-коди помилок |
 | --- | --- | --- | --- | --- | --- |
-| OP-01 GET /cars | — | startsAt, endsAt — необов’язкова пара | — | 200 {items: Car[]}; без пари жодного поля available; з парою лише доступні авто | 400; 422 — неповна пара або недопустимий період |
+| OP-01 GET /cars | — | startsAt, endsAt — необов’язкова пара; ADD-002: необов’язковий brand | — | 200 {items: Car[]}; без пари жодного поля available; з парою лише доступні авто; brand звужує за `characteristics["Марка"]` | 400; 422 — неповна пара, недопустимий період або порожній/повторений brand |
 | OP-02 GET /cars/{carId} | carId | — | — | 200 Car | 400; 404 — немає або приховане для Г/К |
 | OP-03 GET /cars/{carId}/availability | carId | startsAt, endsAt | — | 200 {carId, startsAt, endsAt, timezone, available: boolean}; жодних деталей конфлікту | 400; 404 — авто не існує; 422 |
 

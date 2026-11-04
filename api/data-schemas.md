@@ -170,8 +170,9 @@
 | --- | --- | --- | --- |
 | startsAt | LocalHour | CatalogQuery — ні; AvailabilityQuery — так | У CatalogQuery обидві межі передаються разом або обидві відсутні |
 | endsAt | LocalHour | CatalogQuery — ні; AvailabilityQuery — так | Без меж каталог не стверджує доступності |
+| brand | string, непорожній після обрізання крайніх пробілів | CatalogQuery — ні; AvailabilityQuery — не застосовується | ADD-002: точний ключ `characteristics["Марка"]`; повний збіг значення після обрізання крайніх пробілів та Unicode casefold; можна без дат або з повною парою. Повторення brand — 422 |
 
-Ідентифікатори carId, bookingId, periodId у шляхах усіх операцій мають тип Id й обов’язкові. Жодних нових query-полів не введено.
+Ідентифікатори carId, bookingId, periodId у шляхах усіх операцій мають тип Id й обов’язкові. ADD-002 додає тільки необов’язковий query-параметр `brand` до OP-01; інші операції без змін.
 
 ### AvailabilityResponse — OP-03, 200
 

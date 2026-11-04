@@ -2,7 +2,7 @@ openapi: 3.1.0
 jsonSchemaDialect: https://spec.openapis.org/oas/3.1/dialect/base
 info:
   title: REST API системи прокату автомобілів
-  version: 0.1.0-draft
+  version: 0.2.0-draft
   description: >-
     Робоча специфікація на основі api/*.md та spec/srs.md, functional-requirements.md, acceptance-criteria.md, glossary.md,
     bdd-scenarios.md. Контракт не оголошено остаточно погодженим; не засвідчує реалізацію чи тестування. Усі приклади
@@ -20,7 +20,9 @@ info:
     від початкової місцевої опори Europe/Kyiv: неіснуючу переносять вперед на величину переходу, для неоднозначної
     вибирають пізніший момент. Перенесення не накопичуються. Це діє для меж 1/30 діб, оплачуваних діб та горизонту
     90 днів; введені проблемні години як і раніше відхиляються з 422, правило дедлайну скасування збережено. Mock
-    не перевіряє реальне завершення сесій, анулювання токенів чи календарні обчислення; API-GATE не виконано.
+    не перевіряє реальне завершення сесій, анулювання токенів чи календарні обчислення. Базовий контракт
+    0.1.0-draft мав окреме API-GATE GO. Користувач погодив ADD-002 про необов’язковий фільтр brand у чинному
+    GET /cars на SPEC-ADDENDUM-GATE 4 листопада 2026 року. Окремий API-GATE для цього 0.2.0-draft ще очікує рішення.
 x-contract-status: draft-pending-api-gate
 servers:
 - url: /api/v1
@@ -59,6 +61,7 @@ paths:
       - REQ-F-088
       - REQ-F-089
       - REQ-F-092
+      - REQ-F-098
       tags:
       - Каталог
       summary: Публічний каталог і пошук на весь період; перетини й приховування виключають авто, суміжність і скасовані
@@ -71,13 +74,17 @@ paths:
         майбутність, 1–30 діб і горизонт 90 днів. Доступність на весь напіввідкритий період [startsAt, endsAt):
         приховане авто, підтверджені/активні бронювання й службові періоди блокують; суміжність дозволена, скасовані
         бронювання не блокують. Читання/розрахунок не резервують авто. Публічна вимога входу відсутня; за наданою
-        чинною Bearer-сесією А отримує адміністративну проєкцію.
+        чинною Bearer-сесією А отримує адміністративну проєкцію. За погодженим ADD-002 необов’язковий brand
+        звужує каталог за повним збігом значення characteristics["Марка"] після обрізання крайніх пробілів
+        та Unicode casefold. Ключ Марка точний; авто без цього ключа не збігаються. brand працює окремо або
+        разом із повною парою startsAt/endsAt, не змінюючи правил видимості та доступності.
       security:
       - {}
       - BearerAuth: []
       parameters:
       - $ref: '#/components/parameters/startsAtOptional'
       - $ref: '#/components/parameters/endsAtOptional'
+      - $ref: '#/components/parameters/brandOptional'
       responses:
         '200':
           $ref: '#/components/responses/Catalog'
@@ -1267,6 +1274,19 @@ components:
         тіла й анулює всі сесії цього запису, включно з поточною; наступний захищений запит вимагає повторного входу.
         Невдала зміна не анулює сесій, якщо їх початковий строк ще не завершився.
   parameters:
+    brandOptional:
+      name: brand
+      in: query
+      required: false
+      description: >-
+        Погоджене ADD-002 для OP-01. Повний збіг з car.characteristics["Марка"] після обрізання крайніх
+        Unicode-пробілів та Unicode casefold обох значень. Ключ Марка точний, без альтернативних назв.
+        Без ключа авто не збігається. Порожнє, лише пробільне або повторене brand дає 422
+        VALIDATION_ERROR з полем brand. Пара startsAt/endsAt залишається необов’язковою, але нероздільною.
+      schema:
+        type: string
+        pattern: '.*\S.*'
+      example: Porsche
     carId:
       name: carId
       in: path
@@ -1654,6 +1674,12 @@ components:
       additionalProperties: false
       required: []
       properties:
+        brand:
+          type: string
+          pattern: '.*\S.*'
+          description: >-
+            Необов’язковий фільтр за точним ключем characteristics["Марка"]; значення порівнюються
+            після обрізання крайніх пробілів та Unicode casefold. Повторений query-параметр відхиляє сервер.
         startsAt:
           $ref: '#/components/schemas/LocalHour'
         endsAt:

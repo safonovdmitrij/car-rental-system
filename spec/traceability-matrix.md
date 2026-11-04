@@ -353,3 +353,13 @@ REQ-F-052/053 now have direct real-server test_cancellation.py::test_dst_real_ca
 Actual local ADD-001 mapping: REQ-F-093/094 -> test_sessions.py, api.authenticate and OP-05/06-22, P001/F004/F014/V001. REQ-F-095/096 -> test_profile.py/password_change/OP-08 and subsequent protected requests, P001/F006/F014/V001. Remote ticket assignments and historical human decisions were not changed.
 
 NF-005 has local TLS evidence only. NF-006 uses user-approved Q-09. NF-007 has scheduler unit tests and real pg_dump diagnostics. Production N01 acceptance, NF-008/009 (Q-08 left OPEN by user), NF-001-004/010-013 (Q-10/UI/browser acceptance) remain unfinished. Package TEST-GATE files are technical reviews, not human G-READY/Validation/G-ACCEPT.
+
+## 6. ADD-002 approved specification, 2026-11-04
+
+The following row is **ADD-002 specification approved by the user at SPEC-ADDENDUM-GATE on 2026-11-04**, outside the 0.1.0-draft baseline and historical counts above. This does not assert API-GATE for 0.2.0-draft, implementation, test readiness or Validation. [Issue #55](https://github.com/safonovdmitrij/car-rental-system/issues/55) tracks the change; see [ADD-002](srs-addendum-002.md) and the [recorded human decision](../logs/tdd/A02/spec-addendum-gate-review.md).
+
+| REQ | AC | BDD | OP | Ticket | Test / code status |
+| --- | --- | --- | --- | --- | --- |
+| REQ-F-098 | AC-F-098-01–06 | BDD-021 | [OP-01 GET /cars with brand](../api/openapi.yaml) | [GitHub Issue #55](https://github.com/safonovdmitrij/car-rental-system/issues/55); [issue body](../logs/tdd/A02/github-issue-draft.md) | No A02 tests or implementation; future PostgreSQL integration and real-response contract checks after gate |
+
+Impact on existing trace links: REQ-F-001–005/007/008 retain catalog visibility and availability; REQ-F-065/066 retain the open characteristics dictionary. OP-01 is extended, while OP-03/15/16 are regression targets. Cars without the exact `Марка` key remain in unfiltered catalog results and are excluded only when brand filtering is requested. The proposed OpenAPI 0.2.0-draft still contains 22 operations; its static validation does not change the prior API-GATE decision for the approved baseline.
