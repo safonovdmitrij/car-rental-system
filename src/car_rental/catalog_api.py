@@ -41,6 +41,13 @@ def period(request, required):
     return start,end
 
 
+def catalog_brand(request):
+    values=request.query_params.getlist("brand")
+    if len(values)>1 or (values and not values[0].strip()):
+        invalid("brand")
+    return values[0].strip().casefold() if values else None
+
+
 def matches_brand(car, brand):
     value=car.characteristics.get("Марка")
     return isinstance(value,str) and value.strip().casefold()==brand
@@ -101,10 +108,7 @@ def create_catalog_app(engine,event_stream=None):
 
     @app.get("/api/v1/cars")
     async def cars(request: Request):
-        values=request.query_params.getlist("brand")
-        if len(values)>1 or (values and not values[0].strip()):
-            invalid("brand")
-        brand=values[0].strip().casefold() if values else None
+        brand=catalog_brand(request)
         bounds=period(request,False)
         with session() as s:
             return {"items":[projection(s,car,request) for car in s.scalars(select(Car).where(Car.hidden==False))
