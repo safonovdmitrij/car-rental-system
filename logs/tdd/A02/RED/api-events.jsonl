@@ -1,0 +1,40 @@
+{"time": "2026-11-04T11:46:29.409216+00:00", "event": "request.start", "result": "started", "request_id": "f3aa7a8c2ec74edd80622f6c49857604", "method": "GET"}
+{"time": "2026-11-04T11:46:29.412095+00:00", "event": "request.end", "result": "success", "request_id": "f3aa7a8c2ec74edd80622f6c49857604", "status": 200, "duration_ms": 2.8812000527977943}
+{"time": "2026-11-04T11:46:29.413900+00:00", "event": "request.start", "result": "started", "request_id": "9fcb8bd8ba19464eab9cc53abe1b7478", "method": "GET"}
+{"time": "2026-11-04T11:46:29.414104+00:00", "event": "request.end", "result": "error", "request_id": "9fcb8bd8ba19464eab9cc53abe1b7478", "status": 422, "duration_ms": 0.2041999250650406}
+{"time": "2026-11-04T11:46:29.616501+00:00", "event": "request.start", "result": "started", "request_id": "122729ea58cf42f888da956ea95e742c", "method": "GET"}
+{"time": "2026-11-04T11:46:29.617029+00:00", "event": "request.end", "result": "error", "request_id": "122729ea58cf42f888da956ea95e742c", "status": 422, "duration_ms": 0.5309004336595535}
+{"time": "2026-11-04T11:46:29.714970+00:00", "event": "request.start", "result": "started", "request_id": "6cb87f910448495682497621b5299a0e", "method": "GET"}
+{"time": "2026-11-04T11:46:29.715661+00:00", "event": "request.end", "result": "error", "request_id": "6cb87f910448495682497621b5299a0e", "status": 422, "duration_ms": 0.6924998015165329}
+{"time": "2026-11-04T11:46:29.809058+00:00", "event": "request.start", "result": "started", "request_id": "254eba03b8cb4de2a6c80f5a5766dc45", "method": "GET"}
+{"time": "2026-11-04T11:46:29.811221+00:00", "event": "request.end", "result": "success", "request_id": "254eba03b8cb4de2a6c80f5a5766dc45", "status": 200, "duration_ms": 2.165299840271473}
+{"time": "2026-11-04T11:46:29.812668+00:00", "event": "request.start", "result": "started", "request_id": "c49d8f30f5974fa1b66a036e0f7e2189", "method": "GET"}
+{"time": "2026-11-04T11:46:29.812811+00:00", "event": "request.end", "result": "error", "request_id": "c49d8f30f5974fa1b66a036e0f7e2189", "status": 422, "duration_ms": 0.1431000418961048}
+{"time": "2026-11-04T11:46:30.019426+00:00", "event": "request.start", "result": "started", "request_id": "0f24dc8378ff4831abfb66ec486604ca", "method": "GET"}
+{"time": "2026-11-04T11:46:30.019787+00:00", "event": "request.end", "result": "error", "request_id": "0f24dc8378ff4831abfb66ec486604ca", "status": 422, "duration_ms": 0.36219973117113113}
+{"time": "2026-11-04T11:46:30.208339+00:00", "event": "request.start", "result": "started", "request_id": "cb0636d174824c9fa6a24862ccfc36a3", "method": "GET"}
+{"time": "2026-11-04T11:46:30.208732+00:00", "event": "request.end", "result": "error", "request_id": "cb0636d174824c9fa6a24862ccfc36a3", "status": 422, "duration_ms": 0.3951997496187687}
+{"time": "2026-11-04T11:46:30.291915+00:00", "event": "request.start", "result": "started", "request_id": "d169a5a40d4c4dcc845f4a810fa235ad", "method": "GET"}
+{"time": "2026-11-04T11:46:30.292296+00:00", "event": "request.end", "result": "error", "request_id": "d169a5a40d4c4dcc845f4a810fa235ad", "status": 422, "duration_ms": 0.3827996551990509}
+{"time": "2026-11-04T11:46:30.384180+00:00", "event": "request.start", "result": "started", "request_id": "5ddc8aaba75a4d0f9d51ebfb944a83e0", "method": "GET"}
+{"time": "2026-11-04T11:46:30.384543+00:00", "event": "request.end", "result": "error", "request_id": "5ddc8aaba75a4d0f9d51ebfb944a83e0", "status": 422, "duration_ms": 0.3651999868452549}
+{"time": "2026-11-04T11:46:30.479252+00:00", "event": "request.start", "result": "started", "request_id": "86a998478cc84e02a3ceff80c9e7ac2e", "method": "GET"}
+{"time": "2026-11-04T11:46:30.479637+00:00", "event": "request.end", "result": "error", "request_id": "86a998478cc84e02a3ceff80c9e7ac2e", "status": 422, "duration_ms": 0.38579991087317467}
+{"time": "2026-11-04T11:46:30.697185+00:00", "event": "request.start", "result": "started", "request_id": "7a4544993dd24b29bd2467d2bfd850ae", "method": "GET"}
+{"time": "2026-11-04T11:46:30.697589+00:00", "event": "request.end", "result": "error", "request_id": "7a4544993dd24b29bd2467d2bfd850ae", "status": 422, "duration_ms": 0.4060002975165844}
+{"time": "2026-11-04T11:46:30.803753+00:00", "event": "request.start", "result": "started", "request_id": "593d866caf954300a8be7bc801b34887", "method": "GET"}
+{"time": "2026-11-04T11:46:30.804117+00:00", "event": "request.end", "result": "error", "request_id": "593d866caf954300a8be7bc801b34887", "status": 422, "duration_ms": 0.36559998989105225}
+{"time": "2026-11-04T11:46:31.008174+00:00", "event": "request.start", "result": "started", "request_id": "d6a80f92717c47c0a28a6c27f36d0522", "method": "POST"}
+{"time": "2026-11-04T11:46:31.037689+00:00", "event": "account.created", "result": "success", "request_id": "d6a80f92717c47c0a28a6c27f36d0522"}
+{"time": "2026-11-04T11:46:31.042839+00:00", "event": "request.end", "result": "success", "request_id": "d6a80f92717c47c0a28a6c27f36d0522", "status": 201, "duration_ms": 34.66619970276952}
+{"time": "2026-11-04T11:46:31.044791+00:00", "event": "request.start", "result": "started", "request_id": "f611f81bfb2e4b5faf4b11b03978c745", "method": "POST"}
+{"time": "2026-11-04T11:46:31.075848+00:00", "event": "session.created", "result": "success", "request_id": "f611f81bfb2e4b5faf4b11b03978c745"}
+{"time": "2026-11-04T11:46:31.076784+00:00", "event": "request.end", "result": "success", "request_id": "f611f81bfb2e4b5faf4b11b03978c745", "status": 201, "duration_ms": 31.99289971962571}
+{"time": "2026-11-04T11:46:31.078803+00:00", "event": "request.start", "result": "started", "request_id": "85d46a2063de4accaf480df093644c42", "method": "POST"}
+{"time": "2026-11-04T11:46:31.118178+00:00", "event": "account.created", "result": "success", "request_id": "85d46a2063de4accaf480df093644c42"}
+{"time": "2026-11-04T11:46:31.119094+00:00", "event": "request.end", "result": "success", "request_id": "85d46a2063de4accaf480df093644c42", "status": 201, "duration_ms": 40.29100015759468}
+{"time": "2026-11-04T11:46:31.124329+00:00", "event": "request.start", "result": "started", "request_id": "32431a768a6f4cf58b8ba84f9f37e091", "method": "POST"}
+{"time": "2026-11-04T11:46:31.163408+00:00", "event": "session.created", "result": "success", "request_id": "32431a768a6f4cf58b8ba84f9f37e091"}
+{"time": "2026-11-04T11:46:31.164263+00:00", "event": "request.end", "result": "success", "request_id": "32431a768a6f4cf58b8ba84f9f37e091", "status": 201, "duration_ms": 39.93480000644922}
+{"time": "2026-11-04T11:46:31.166766+00:00", "event": "request.start", "result": "started", "request_id": "9b1914d4c049485bae1cb0adbfd13235", "method": "GET"}
+{"time": "2026-11-04T11:46:31.167114+00:00", "event": "request.end", "result": "error", "request_id": "9b1914d4c049485bae1cb0adbfd13235", "status": 422, "duration_ms": 0.34879986196756363}

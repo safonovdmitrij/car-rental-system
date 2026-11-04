@@ -1,0 +1,40 @@
+FFFFFFFFFFFF                                                             [100%]
+================================== FAILURES ===================================
+E   AssertionError
+D:\LABY\Course4\car-rental-system\tests\integration\test_brand_search.py:48: AssertionError
+E   AssertionError
+D:\LABY\Course4\car-rental-system\tests\integration\test_brand_search.py:48: AssertionError
+E   AssertionError
+D:\LABY\Course4\car-rental-system\tests\integration\test_brand_search.py:48: AssertionError
+E   AssertionError
+D:\LABY\Course4\car-rental-system\tests\integration\test_brand_search.py:48: AssertionError
+E   AssertionError
+D:\LABY\Course4\car-rental-system\tests\integration\test_brand_search.py:89: AssertionError
+E   AssertionError
+D:\LABY\Course4\car-rental-system\tests\integration\test_brand_search.py:89: AssertionError
+E   AssertionError
+D:\LABY\Course4\car-rental-system\tests\integration\test_brand_search.py:89: AssertionError
+E   AssertionError
+D:\LABY\Course4\car-rental-system\tests\integration\test_brand_search.py:100: AssertionError
+E   AssertionError
+D:\LABY\Course4\car-rental-system\tests\integration\test_brand_search.py:100: AssertionError
+E   AssertionError
+D:\LABY\Course4\car-rental-system\tests\integration\test_brand_search.py:100: AssertionError
+E   AssertionError
+D:\LABY\Course4\car-rental-system\tests\integration\test_brand_search.py:108: AssertionError
+E   AssertionError
+D:\LABY\Course4\car-rental-system\tests\integration\test_brand_search.py:48: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/integration/test_brand_search.py::test_brand_without_dates_preserves_unfiltered_catalog
+FAILED tests/integration/test_brand_search.py::test_brand_and_period_keep_half_open_availability
+FAILED tests/integration/test_brand_search.py::test_casefold_trim_and_full_match
+FAILED tests/integration/test_brand_search.py::test_brand_requires_exact_key_but_not_on_car_creation
+FAILED tests/integration/test_brand_search.py::test_valid_filter_without_visible_match_is_empty[hidden-only]
+FAILED tests/integration/test_brand_search.py::test_valid_filter_without_visible_match_is_empty[unknown]
+FAILED tests/integration/test_brand_search.py::test_valid_filter_without_visible_match_is_empty[occupied-on-period]
+FAILED tests/integration/test_brand_search.py::test_invalid_brand_identifies_field[empty]
+FAILED tests/integration/test_brand_search.py::test_invalid_brand_identifies_field[whitespace]
+FAILED tests/integration/test_brand_search.py::test_invalid_brand_identifies_field[repeated]
+FAILED tests/integration/test_brand_search.py::test_brand_does_not_relax_period_pair
+FAILED tests/integration/test_brand_search.py::test_brand_works_for_guest_client_and_admin
+12 failed in 2.19s

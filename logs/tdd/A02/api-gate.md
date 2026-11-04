@@ -1,0 +1,7 @@
+# API-GATE для ADD-002 / OpenAPI 0.2.0-draft
+
+Дата: 4 листопада 2026 року. **Рішення: GO лише для SHA-256 `91d5c8187146860b2dfd29671c04cfc2317229b2c81c750fe4b8bba2f55ab875`.** Підстава людського рішення: користувач у дорученні для пункту 5 прямо визначив, що за збігу цього хешу й успішних валідаторів слід зафіксувати API-GATE GO для цієї редакції. Обидві умови фактично виконано перед підготовкою тестів; це запис рішення користувача в названому обсязі, не самостійне погодження агента.
+
+Перевірено `api/openapi.yaml`: OpenAPI 3.1.0, `info.version=0.2.0-draft`, 22 операції, необов’язковий `brand` лише в OP-01. `\.venv-api-validation\Scripts\python.exe -W default api/validate_openapi.py` → exit 0, `RESULT: PASS; errors=0; warnings=4`. `\.venv-api-validation\Scripts\python.exe -m openapi_spec_validator --schema 3.1 --validation-errors all --subschema-errors all api/openapi.yaml` → exit 0, `api/openapi.yaml: OK`. Чотири попередження про раніше невикористані компоненти — неблокувальні; точний вивід, версії й хеш — у [openapi-validation.md](openapi-validation.md). Повторний запуск валідаторів у цьому етапі збігся з раніше збереженим результатом.
+
+GO означає прийняття цієї редакції контракту як основи тестів ADD-002; не доводить роботу backend, не є TEST-GATE, G-READY, Validation чи прийняттям інших пакетів. Контракт не змінювати під тести. Файл `api/scenario-validation-results.json` мав сторонню незакомічену зміну до цього етапу; його не редагували й не включають у коміти.
