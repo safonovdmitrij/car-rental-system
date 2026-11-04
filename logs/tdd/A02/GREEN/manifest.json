@@ -1,0 +1,83 @@
+{
+  "started_at": "2026-11-04T11:48:19.324970+00:00",
+  "finished_at": "2026-11-04T11:48:22.566697+00:00",
+  "command": [
+    ".venv-backend/Scripts/python.exe",
+    "-m",
+    "pytest",
+    "tests/integration/test_brand_search.py",
+    "-q",
+    "--tb=line",
+    "--assert=plain",
+    "--show-capture=no",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=.backend-setup/A02-GREEN",
+    "--junitxml=logs/tdd/A02/GREEN/junit.xml"
+  ],
+  "exit_code": 0,
+  "python": "3.14.0",
+  "pytest": "9.2.0",
+  "test_ids": [
+    {
+      "classname": "tests.integration.test_brand_search",
+      "name": "test_brand_without_dates_preserves_unfiltered_catalog",
+      "time": "0.323"
+    },
+    {
+      "classname": "tests.integration.test_brand_search",
+      "name": "test_brand_and_period_keep_half_open_availability",
+      "time": "0.099"
+    },
+    {
+      "classname": "tests.integration.test_brand_search",
+      "name": "test_casefold_trim_and_full_match",
+      "time": "0.112"
+    },
+    {
+      "classname": "tests.integration.test_brand_search",
+      "name": "test_brand_requires_exact_key_but_not_on_car_creation",
+      "time": "0.112"
+    },
+    {
+      "classname": "tests.integration.test_brand_search",
+      "name": "test_valid_filter_without_visible_match_is_empty[hidden-only]",
+      "time": "0.096"
+    },
+    {
+      "classname": "tests.integration.test_brand_search",
+      "name": "test_valid_filter_without_visible_match_is_empty[unknown]",
+      "time": "0.200"
+    },
+    {
+      "classname": "tests.integration.test_brand_search",
+      "name": "test_valid_filter_without_visible_match_is_empty[occupied-on-period]",
+      "time": "0.084"
+    },
+    {
+      "classname": "tests.integration.test_brand_search",
+      "name": "test_invalid_brand_identifies_field[empty]",
+      "time": "0.090"
+    },
+    {
+      "classname": "tests.integration.test_brand_search",
+      "name": "test_invalid_brand_identifies_field[whitespace]",
+      "time": "0.109"
+    },
+    {
+      "classname": "tests.integration.test_brand_search",
+      "name": "test_invalid_brand_identifies_field[repeated]",
+      "time": "0.105"
+    },
+    {
+      "classname": "tests.integration.test_brand_search",
+      "name": "test_brand_does_not_relax_period_pair",
+      "time": "0.096"
+    },
+    {
+      "classname": "tests.integration.test_brand_search",
+      "name": "test_brand_works_for_guest_client_and_admin",
+      "time": "0.274"
+    }
+  ]
+}

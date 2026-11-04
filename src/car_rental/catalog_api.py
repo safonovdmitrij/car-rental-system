@@ -24,7 +24,8 @@ def invalid(field):
 
 
 def period(request, required):
-    if set(request.query_params)-{"startsAt","endsAt"}:
+    allowed={"startsAt","endsAt"} if required else {"startsAt","endsAt","brand"}
+    if set(request.query_params)-allowed:
         invalid("query")
     a,b=request.query_params.get("startsAt"),request.query_params.get("endsAt")
     if a is None and b is None and not required:
@@ -38,6 +39,11 @@ def period(request, required):
     except ValueError:
         invalid("period")
     return start,end
+
+
+def matches_brand(car, brand):
+    value=car.characteristics.get("Марка")
+    return isinstance(value,str) and value.strip().casefold()==brand
 
 
 def public(car):
@@ -95,10 +101,15 @@ def create_catalog_app(engine,event_stream=None):
 
     @app.get("/api/v1/cars")
     async def cars(request: Request):
+        values=request.query_params.getlist("brand")
+        if len(values)>1 or (values and not values[0].strip()):
+            invalid("brand")
+        brand=values[0].strip().casefold() if values else None
         bounds=period(request,False)
         with session() as s:
             return {"items":[projection(s,car,request) for car in s.scalars(select(Car).where(Car.hidden==False))
-                             if bounds is None or available(s,car,bounds,getattr(app.state,'now',lambda:datetime.now(timezone.utc))())]}
+                             if (brand is None or matches_brand(car,brand))
+                             and (bounds is None or available(s,car,bounds,getattr(app.state,'now',lambda:datetime.now(timezone.utc))()))]}
 
     @app.get("/api/v1/cars/{car_id}")
     async def details(car_id:str,request:Request):
