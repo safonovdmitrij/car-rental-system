@@ -15,17 +15,25 @@ pytestmark = pytest.mark.infrastructure
 
 def test_dependency_stack_imports():
     for name in (
-        "fastapi", "uvicorn", "sqlalchemy", "psycopg", "alembic",
-        "pytest", "httpx", "tzdata",
+        "fastapi",
+        "uvicorn",
+        "sqlalchemy",
+        "psycopg",
+        "alembic",
+        "pytest",
+        "httpx",
+        "tzdata",
     ):
         importlib.import_module(name)
 
 
 def test_minimal_asgi_app_accepts_http():
-    # Unregistered URI tests ASGI startup/transport, not the business error model.
+    # Unregistered URI tests ASGI startup/transport, not the business
+    # error model.
     async def request():
         async with AsyncClient(
-            transport=ASGITransport(app=app), base_url="http://testserver"
+            transport=ASGITransport(app=app),
+            base_url="http://testserver",
         ) as client:
             return await client.get("/__infrastructure_probe__")
 

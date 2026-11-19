@@ -1,1 +1,1 @@
-"""Car rental backend package; business behavior is not implemented yet."""
+"""Implement the car rental REST API and its domain rules."""

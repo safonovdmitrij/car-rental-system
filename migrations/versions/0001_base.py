@@ -1,14 +1,15 @@
 """Initial PostgreSQL storage, frozen independently of later Python models."""
 from alembic import op
 
-revision='0001_base'
-down_revision=None
-branch_labels=None
-depends_on=None
+revision = '0001_base'
+down_revision = None
+branch_labels = None
+depends_on = None
 
 
 def upgrade():
-    statements=[
+    """Create the initial schema in the active Alembic context."""
+    statements = [
         '''CREATE TABLE cars (id VARCHAR PRIMARY KEY, characteristics JSON NOT NULL,
            daily_rate TEXT NOT NULL, hidden BOOLEAN NOT NULL DEFAULT false, rate_version INTEGER NOT NULL DEFAULT 0)''',
         '''CREATE TABLE accounts (id VARCHAR PRIMARY KEY, email TEXT NOT NULL, email_key TEXT NOT NULL UNIQUE,
@@ -27,8 +28,15 @@ def upgrade():
         '''CREATE TABLE service_periods (id VARCHAR PRIMARY KEY,car_id VARCHAR NOT NULL REFERENCES cars(id),
            starts_at TIMESTAMPTZ NOT NULL,ends_at TIMESTAMPTZ NOT NULL,reason TEXT NOT NULL)''',
     ]
-    for statement in statements:op.execute(statement)
+    for statement in statements:
+        op.execute(statement)
 
 
 def downgrade():
-    raise RuntimeError('Destructive downgrade requires a separately reviewed recovery procedure')
+    """Raise RuntimeError to block destructive downgrade."""
+    raise RuntimeError(
+        (
+            'Destructive downgrade requires a separately reviewed recovery '
+            'procedure'
+        )
+    )

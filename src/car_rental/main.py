@@ -1,7 +1,13 @@
-"""Minimal ASGI bootstrap without business or documentation routes."""
+"""Expose the ASGI application for Uvicorn.
+
+Read DATABASE_URL at import time. Without an engine, database-backed
+routes report service unavailability. Apply migrations separately.
+"""
 
 import os
+
 from sqlalchemy import create_engine
+
 from car_rental.api import create_app
 
 

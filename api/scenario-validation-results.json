@@ -1,9 +1,9 @@
 {
   "metadata": {
     "purpose": "static_mock_response_validation_only",
-    "started_at": "2026-10-29T17:09:48+01:00",
+    "started_at": "2026-11-06T18:22:52+01:00",
     "base_url": "http://127.0.0.1:4010/api/v1",
-    "command": "D:\\LABY\\Course4\\car-rental-system\\.venv-api-validation\\Scripts\\python.exe api/mock-tools/check_scenarios.py --base-url http://127.0.0.1:4010/api/v1 --output api/scenario-validation-results.json --baseline api/history/pre-api-gate/scenario-validation-results.json",
+    "command": "D:\\LABY\\Course4\\car-rental-system\\.venv-api-validation\\Scripts\\python.exe api/mock-tools/check_scenarios.py",
     "python": "3.14.0",
     "tools": {
       "openapi-schema-validator": "0.9.0",
@@ -12,7 +12,7 @@
       "referencing": "0.37.0"
     },
     "source_sha256": {
-      "openapi.yaml": "88989941676702ee28c13d5a16a1320d3636f97b100958cee48021a59be8282e",
+      "openapi.yaml": "91d5c8187146860b2dfd29671c04cfc2317229b2c81c750fe4b8bba2f55ab875",
       "positive-scenarios.md": "e71c0248e42d3f17c05b9259d103b0ecd07e76724daa8e2079fe475fd5ff7e76",
       "negative-scenarios.md": "b6c5e0f9699436eea29c80fe1397fea732a7fe484247112ee38d484a15dc5fef"
     },
@@ -45,7 +45,7 @@
         "named_example": "PublicCarList",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:48+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -55,7 +55,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "135",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:48 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -129,7 +129,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:48+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-002",
@@ -151,7 +151,7 @@
         "named_example": "PublicCarList",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:48+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -161,7 +161,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "135",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:48 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -235,7 +235,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:48+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-003",
@@ -257,7 +257,7 @@
         "named_example": "AdminCarList",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:48+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -267,7 +267,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "174",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:48 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -347,7 +347,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:48+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-004",
@@ -369,7 +369,7 @@
         "named_example": "PublicCarList",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:48+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -379,7 +379,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "135",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:48 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -453,7 +453,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:48+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-005",
@@ -475,7 +475,7 @@
         "named_example": "AdminCarList",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:48+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -485,7 +485,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "174",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:48 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -565,7 +565,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:48+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-006",
@@ -587,7 +587,7 @@
         "named_example": "PublicCar",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:48+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -597,7 +597,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "123",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:48 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -659,7 +659,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:48+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-007",
@@ -681,7 +681,7 @@
         "named_example": "AdminCarHidden",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:48+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -691,7 +691,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "161",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:48 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -759,7 +759,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:48+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-008",
@@ -781,7 +781,7 @@
         "named_example": "AvailabilityTrue",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:48+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -791,7 +791,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "117",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:48 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -847,7 +847,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:48+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-009",
@@ -869,7 +869,7 @@
         "named_example": "AvailabilityTrue",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:48+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -879,7 +879,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "117",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:48 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -935,7 +935,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:48+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-010",
@@ -957,7 +957,7 @@
         "named_example": "AvailabilityTrue",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:48+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -967,7 +967,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "117",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:48 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -1023,7 +1023,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:48+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-011",
@@ -1045,7 +1045,7 @@
         "named_example": "RegistrationResponse",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:48+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 201,
         "headers": {
@@ -1055,7 +1055,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "161",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:48 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -1125,7 +1125,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:48+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-012",
@@ -1147,7 +1147,7 @@
         "named_example": "LoginClient",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:48+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 201,
         "headers": {
@@ -1157,7 +1157,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "114",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:48 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -1210,7 +1210,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:48+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-013",
@@ -1232,7 +1232,7 @@
         "named_example": "LoginAdmin",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:48+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 201,
         "headers": {
@@ -1242,7 +1242,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "111",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:48 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -1295,7 +1295,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:48+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-014",
@@ -1317,7 +1317,7 @@
         "named_example": "Profile",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:48+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -1327,7 +1327,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "133",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:48 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -1383,7 +1383,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:48+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-015",
@@ -1405,7 +1405,7 @@
         "named_example": "ProfileUpdated",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:48+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -1415,7 +1415,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "133",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:48 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -1471,7 +1471,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:48+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-016",
@@ -1493,7 +1493,7 @@
         "named_example": null,
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:48+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 204,
         "headers": {
@@ -1501,7 +1501,7 @@
           "Access-Control-Allow-Headers": "*",
           "Access-Control-Allow-Origin": "*",
           "Access-Control-Expose-Headers": "*",
-          "Date": "Thu, 29 Oct 2026 16:09:48 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -1539,7 +1539,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:48+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-017",
@@ -1561,7 +1561,7 @@
         "named_example": "Quote",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:48+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -1571,7 +1571,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "233",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:48 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -1639,7 +1639,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:48+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-018",
@@ -1661,7 +1661,7 @@
         "named_example": "ClientBooking",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:48+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 201,
         "headers": {
@@ -1671,7 +1671,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "369",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:48 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Location": "/api/v1/bookings/booking-example",
           "Via": "1.1 Caddy",
           "Connection": "close"
@@ -1789,7 +1789,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:48+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-019",
@@ -1811,7 +1811,7 @@
         "named_example": "ClientBookingList",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:48+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -1821,7 +1821,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "381",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:48 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -1928,7 +1928,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:48+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-020",
@@ -1950,7 +1950,7 @@
         "named_example": "AdminBookingList",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:48+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -1960,7 +1960,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "524",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:48 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -2088,7 +2088,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:48+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-021",
@@ -2110,7 +2110,7 @@
         "named_example": "ClientBooking",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:48+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -2120,7 +2120,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "369",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:48 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -2215,7 +2215,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:48+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-022",
@@ -2237,7 +2237,7 @@
         "named_example": "AdminBooking",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:48+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -2247,7 +2247,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "512",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:48 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -2363,7 +2363,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:48+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-023",
@@ -2385,7 +2385,7 @@
         "named_example": "ClientBookingCancelled",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:48+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -2395,7 +2395,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "524",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:48 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -2502,7 +2502,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:48+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-024",
@@ -2524,7 +2524,7 @@
         "named_example": "AdminBookingCancelled",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:48+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -2534,7 +2534,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "701",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:48 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -2665,7 +2665,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:48+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-025",
@@ -2687,7 +2687,7 @@
         "named_example": "ClientBookingActive",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:48+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -2697,7 +2697,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "366",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:48 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -2792,7 +2792,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:48+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-026",
@@ -2814,7 +2814,7 @@
         "named_example": "ClientBookingCompleted",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:48+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -2824,7 +2824,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "369",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:48 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -2919,7 +2919,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:48+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-027",
@@ -2941,7 +2941,7 @@
         "named_example": "ClientCancellation",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:48+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 201,
         "headers": {
@@ -2951,7 +2951,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "79",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Location": "/api/v1/bookings/booking-example/cancellation",
           "Via": "1.1 Caddy",
           "Connection": "close"
@@ -3024,7 +3024,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-028",
@@ -3046,7 +3046,7 @@
         "named_example": "ClientCancellationAtDeadline",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 201,
         "headers": {
@@ -3056,7 +3056,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "79",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Location": "/api/v1/bookings/booking-example/cancellation",
           "Via": "1.1 Caddy",
           "Connection": "close"
@@ -3129,7 +3129,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-029",
@@ -3151,7 +3151,7 @@
         "named_example": "AdminCancellation",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 201,
         "headers": {
@@ -3161,7 +3161,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "193",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Location": "/api/v1/bookings/booking-example/cancellation",
           "Via": "1.1 Caddy",
           "Connection": "close"
@@ -3237,7 +3237,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-030",
@@ -3259,7 +3259,7 @@
         "named_example": "AdminCarListWithHidden",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -3269,7 +3269,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "173",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -3349,7 +3349,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-031",
@@ -3371,7 +3371,7 @@
         "named_example": "CreatedCar",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 201,
         "headers": {
@@ -3381,7 +3381,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "162",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Location": "/api/v1/cars/car-example",
           "Via": "1.1 Caddy",
           "Connection": "close"
@@ -3472,7 +3472,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-032",
@@ -3494,7 +3494,7 @@
         "named_example": "CarDetailsUpdated",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -3504,7 +3504,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "192",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -3581,7 +3581,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-033",
@@ -3603,7 +3603,7 @@
         "named_example": "CarPatchResponse",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -3613,7 +3613,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "239",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -3705,7 +3705,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-034",
@@ -3727,7 +3727,7 @@
         "named_example": "CarRestored",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -3737,7 +3737,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "184",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -3814,7 +3814,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-035",
@@ -3836,7 +3836,7 @@
         "named_example": null,
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 204,
         "headers": {
@@ -3844,7 +3844,7 @@
           "Access-Control-Allow-Headers": "*",
           "Access-Control-Allow-Origin": "*",
           "Access-Control-Expose-Headers": "*",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -3882,7 +3882,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-036",
@@ -3904,7 +3904,7 @@
         "named_example": "ServicePeriodHistoryList",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -3914,7 +3914,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "403",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -4009,7 +4009,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-037",
@@ -4031,7 +4031,7 @@
         "named_example": "ServicePeriod",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -4041,7 +4041,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "195",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -4100,7 +4100,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-038",
@@ -4122,7 +4122,7 @@
         "named_example": "ServicePeriodHistorical",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -4132,7 +4132,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "195",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -4191,7 +4191,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-039",
@@ -4213,7 +4213,7 @@
         "named_example": "ServicePeriod",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 201,
         "headers": {
@@ -4223,7 +4223,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "195",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Location": "/api/v1/cars/car-example/service-unavailabilities/period-example",
           "Via": "1.1 Caddy",
           "Connection": "close"
@@ -4305,7 +4305,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-040",
@@ -4327,7 +4327,7 @@
         "named_example": "ServicePeriodUpdated",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -4337,7 +4337,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "195",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -4396,7 +4396,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-041",
@@ -4418,7 +4418,7 @@
         "named_example": null,
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 204,
         "headers": {
@@ -4426,7 +4426,7 @@
           "Access-Control-Allow-Headers": "*",
           "Access-Control-Allow-Origin": "*",
           "Access-Control-Expose-Headers": "*",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -4464,7 +4464,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-042",
@@ -4486,7 +4486,7 @@
         "named_example": "Profile",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -4496,7 +4496,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "133",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -4552,7 +4552,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-043",
@@ -4574,7 +4574,7 @@
         "named_example": "Profile",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -4584,7 +4584,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "133",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -4640,7 +4640,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-044",
@@ -4662,7 +4662,7 @@
         "named_example": "QuoteCalendarGap",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -4672,7 +4672,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "232",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -4740,7 +4740,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-045",
@@ -4762,7 +4762,7 @@
         "named_example": "QuoteCalendarNoDrift",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -4772,7 +4772,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "236",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -4840,7 +4840,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-046",
@@ -4862,7 +4862,7 @@
         "named_example": "QuoteCalendarFold",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -4872,7 +4872,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "233",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -4940,7 +4940,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-047",
@@ -4962,7 +4962,7 @@
         "named_example": "QuoteCalendarMaximum",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -4972,7 +4972,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "238",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -5040,7 +5040,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "POS-048",
@@ -5062,7 +5062,7 @@
         "named_example": "QuoteCalendarHorizon",
         "error_code": null
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 200,
         "headers": {
@@ -5072,7 +5072,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "236",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -5140,7 +5140,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "NEG-001",
@@ -5162,7 +5162,7 @@
         "named_example": "AUTHENTICATION_REQUIRED",
         "error_code": "AUTHENTICATION_REQUIRED"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 401,
         "headers": {
@@ -5172,7 +5172,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "127",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Www-Authenticate": "Bearer",
           "Connection": "close"
@@ -5257,7 +5257,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "NEG-002",
@@ -5279,7 +5279,7 @@
         "named_example": "AUTHENTICATION_REQUIRED",
         "error_code": "AUTHENTICATION_REQUIRED"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 401,
         "headers": {
@@ -5289,7 +5289,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "127",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Www-Authenticate": "Bearer",
           "Connection": "close"
@@ -5374,7 +5374,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "NEG-003",
@@ -5396,7 +5396,7 @@
         "named_example": "AUTHENTICATION_REQUIRED",
         "error_code": "AUTHENTICATION_REQUIRED"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 401,
         "headers": {
@@ -5406,7 +5406,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "127",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Www-Authenticate": "Bearer",
           "Connection": "close"
@@ -5491,7 +5491,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "NEG-004",
@@ -5513,7 +5513,7 @@
         "named_example": "AUTHENTICATION_REQUIRED",
         "error_code": "AUTHENTICATION_REQUIRED"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 401,
         "headers": {
@@ -5523,7 +5523,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "127",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Www-Authenticate": "Bearer",
           "Connection": "close"
@@ -5608,7 +5608,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "NEG-005",
@@ -5630,7 +5630,7 @@
         "named_example": "AUTHENTICATION_REQUIRED",
         "error_code": "AUTHENTICATION_REQUIRED"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 401,
         "headers": {
@@ -5640,7 +5640,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "127",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:52 GMT",
           "Via": "1.1 Caddy",
           "Www-Authenticate": "Bearer",
           "Connection": "close"
@@ -5725,7 +5725,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:52+01:00"
     },
     {
       "id": "NEG-006",
@@ -5747,7 +5747,7 @@
         "named_example": "FORBIDDEN",
         "error_code": "FORBIDDEN"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:52+01:00",
       "actual": {
         "status": 403,
         "headers": {
@@ -5757,7 +5757,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "121",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -5824,7 +5824,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-007",
@@ -5846,7 +5846,7 @@
         "named_example": "FORBIDDEN",
         "error_code": "FORBIDDEN"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 403,
         "headers": {
@@ -5856,7 +5856,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "121",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -5923,7 +5923,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-008",
@@ -5945,7 +5945,7 @@
         "named_example": "FORBIDDEN",
         "error_code": "FORBIDDEN"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 403,
         "headers": {
@@ -5955,7 +5955,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "121",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -6022,7 +6022,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-009",
@@ -6044,7 +6044,7 @@
         "named_example": "FORBIDDEN",
         "error_code": "FORBIDDEN"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 403,
         "headers": {
@@ -6054,7 +6054,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "121",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -6121,7 +6121,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-010",
@@ -6143,7 +6143,7 @@
         "named_example": "FORBIDDEN",
         "error_code": "FORBIDDEN"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 403,
         "headers": {
@@ -6153,7 +6153,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "121",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -6220,7 +6220,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-011",
@@ -6242,7 +6242,7 @@
         "named_example": "NOT_FOUND",
         "error_code": "NOT_FOUND"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 404,
         "headers": {
@@ -6252,7 +6252,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "91",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -6319,7 +6319,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-012",
@@ -6341,7 +6341,7 @@
         "named_example": "NOT_FOUND",
         "error_code": "NOT_FOUND"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 404,
         "headers": {
@@ -6351,7 +6351,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "91",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -6418,7 +6418,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-013",
@@ -6440,7 +6440,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -6450,7 +6450,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -6538,7 +6538,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-014",
@@ -6560,7 +6560,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -6570,7 +6570,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -6658,7 +6658,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-015",
@@ -6680,7 +6680,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -6690,7 +6690,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -6778,7 +6778,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-016",
@@ -6800,7 +6800,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -6810,7 +6810,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -6898,7 +6898,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-017",
@@ -6920,7 +6920,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -6930,7 +6930,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -7018,7 +7018,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-018",
@@ -7040,7 +7040,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -7050,7 +7050,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -7138,7 +7138,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-019",
@@ -7160,7 +7160,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -7170,7 +7170,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -7258,7 +7258,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-020",
@@ -7280,7 +7280,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -7290,7 +7290,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -7378,7 +7378,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-021",
@@ -7400,7 +7400,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -7410,7 +7410,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -7498,7 +7498,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-022",
@@ -7520,7 +7520,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -7530,7 +7530,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -7618,7 +7618,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-023",
@@ -7640,7 +7640,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -7650,7 +7650,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -7738,7 +7738,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-024",
@@ -7760,7 +7760,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -7770,7 +7770,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -7858,7 +7858,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-025",
@@ -7880,7 +7880,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -7890,7 +7890,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -7978,7 +7978,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-026",
@@ -8000,7 +8000,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -8010,7 +8010,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -8098,7 +8098,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-027",
@@ -8120,7 +8120,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -8130,7 +8130,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -8218,7 +8218,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-028",
@@ -8240,7 +8240,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -8250,7 +8250,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -8338,7 +8338,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-029",
@@ -8360,7 +8360,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -8370,7 +8370,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -8458,7 +8458,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-030",
@@ -8480,7 +8480,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -8490,7 +8490,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -8578,7 +8578,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-031",
@@ -8600,7 +8600,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -8610,7 +8610,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -8698,7 +8698,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-032",
@@ -8720,7 +8720,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -8730,7 +8730,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -8818,7 +8818,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-033",
@@ -8840,7 +8840,7 @@
         "named_example": "BAD_REQUEST",
         "error_code": "BAD_REQUEST"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 400,
         "headers": {
@@ -8850,7 +8850,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "113",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -8917,7 +8917,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-034",
@@ -8939,7 +8939,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -8949,7 +8949,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -9037,7 +9037,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-035",
@@ -9059,7 +9059,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -9069,7 +9069,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -9157,7 +9157,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-036",
@@ -9179,7 +9179,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -9189,7 +9189,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -9277,7 +9277,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-037",
@@ -9299,7 +9299,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -9309,7 +9309,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -9397,7 +9397,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-038",
@@ -9419,7 +9419,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -9429,7 +9429,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -9517,7 +9517,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-039",
@@ -9539,7 +9539,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -9549,7 +9549,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -9637,7 +9637,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-040",
@@ -9659,7 +9659,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -9669,7 +9669,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -9757,7 +9757,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-041",
@@ -9779,7 +9779,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -9789,7 +9789,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -9877,7 +9877,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-042",
@@ -9899,7 +9899,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -9909,7 +9909,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -9997,7 +9997,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-043",
@@ -10019,7 +10019,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -10029,7 +10029,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -10117,7 +10117,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-044",
@@ -10139,7 +10139,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -10149,7 +10149,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -10237,7 +10237,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-045",
@@ -10259,7 +10259,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -10269,7 +10269,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -10357,7 +10357,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-046",
@@ -10379,7 +10379,7 @@
         "named_example": "CAR_UNAVAILABLE",
         "error_code": "CAR_UNAVAILABLE"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 409,
         "headers": {
@@ -10389,7 +10389,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "141",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -10456,7 +10456,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-047",
@@ -10478,7 +10478,7 @@
         "named_example": "CAR_UNAVAILABLE",
         "error_code": "CAR_UNAVAILABLE"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 409,
         "headers": {
@@ -10488,7 +10488,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "141",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -10555,7 +10555,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-048",
@@ -10577,7 +10577,7 @@
         "named_example": "CAR_UNAVAILABLE",
         "error_code": "CAR_UNAVAILABLE"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 409,
         "headers": {
@@ -10587,7 +10587,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "141",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -10654,7 +10654,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-049",
@@ -10676,7 +10676,7 @@
         "named_example": "CAR_UNAVAILABLE",
         "error_code": "CAR_UNAVAILABLE"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 409,
         "headers": {
@@ -10686,7 +10686,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "141",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -10753,7 +10753,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-050",
@@ -10775,7 +10775,7 @@
         "named_example": "CAR_UNAVAILABLE",
         "error_code": "CAR_UNAVAILABLE"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 409,
         "headers": {
@@ -10785,7 +10785,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "141",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -10852,7 +10852,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-051",
@@ -10874,7 +10874,7 @@
         "named_example": "PRICE_CHANGED",
         "error_code": "PRICE_CHANGED"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 409,
         "headers": {
@@ -10884,7 +10884,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "395",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -10987,7 +10987,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-052",
@@ -11009,7 +11009,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -11019,7 +11019,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -11107,7 +11107,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-053",
@@ -11129,7 +11129,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -11139,7 +11139,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -11227,7 +11227,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-054",
@@ -11249,7 +11249,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -11259,7 +11259,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -11347,7 +11347,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-055",
@@ -11369,7 +11369,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -11379,7 +11379,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -11467,7 +11467,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-056",
@@ -11489,7 +11489,7 @@
         "named_example": "EMAIL_ALREADY_EXISTS",
         "error_code": "EMAIL_ALREADY_EXISTS"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 409,
         "headers": {
@@ -11499,7 +11499,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "138",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -11566,7 +11566,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-057",
@@ -11588,7 +11588,7 @@
         "named_example": "INVALID_CREDENTIALS",
         "error_code": "INVALID_CREDENTIALS"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 401,
         "headers": {
@@ -11598,7 +11598,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "133",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -11670,7 +11670,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-058",
@@ -11692,7 +11692,7 @@
         "named_example": "INVALID_CREDENTIALS",
         "error_code": "INVALID_CREDENTIALS"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 401,
         "headers": {
@@ -11702,7 +11702,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "133",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -11774,7 +11774,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-059",
@@ -11796,7 +11796,7 @@
         "named_example": "LOGIN_BLOCKED",
         "error_code": "LOGIN_BLOCKED"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 429,
         "headers": {
@@ -11806,7 +11806,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "111",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Retry-After": "900",
           "Via": "1.1 Caddy",
           "Connection": "close"
@@ -11891,7 +11891,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-060",
@@ -11913,7 +11913,7 @@
         "named_example": "LOGIN_BLOCKED",
         "error_code": "LOGIN_BLOCKED"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 429,
         "headers": {
@@ -11923,7 +11923,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "111",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Retry-After": "900",
           "Via": "1.1 Caddy",
           "Connection": "close"
@@ -12008,7 +12008,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-061",
@@ -12030,7 +12030,7 @@
         "named_example": "LOGIN_BLOCKED",
         "error_code": "LOGIN_BLOCKED"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 429,
         "headers": {
@@ -12040,7 +12040,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "111",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Retry-After": "900",
           "Via": "1.1 Caddy",
           "Connection": "close"
@@ -12125,7 +12125,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-062",
@@ -12147,7 +12147,7 @@
         "named_example": "CANCELLATION_DEADLINE_PASSED",
         "error_code": "CANCELLATION_DEADLINE_PASSED"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 409,
         "headers": {
@@ -12157,7 +12157,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "135",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -12224,7 +12224,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-063",
@@ -12246,7 +12246,7 @@
         "named_example": "BOOKING_NOT_CANCELLABLE",
         "error_code": "BOOKING_NOT_CANCELLABLE"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 409,
         "headers": {
@@ -12256,7 +12256,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "165",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -12323,7 +12323,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-064",
@@ -12345,7 +12345,7 @@
         "named_example": "BOOKING_NOT_CANCELLABLE",
         "error_code": "BOOKING_NOT_CANCELLABLE"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 409,
         "headers": {
@@ -12355,7 +12355,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "165",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -12422,7 +12422,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-065",
@@ -12444,7 +12444,7 @@
         "named_example": "BOOKING_NOT_CANCELLABLE",
         "error_code": "BOOKING_NOT_CANCELLABLE"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 409,
         "headers": {
@@ -12454,7 +12454,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "165",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -12521,7 +12521,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-066",
@@ -12543,7 +12543,7 @@
         "named_example": "BOOKING_NOT_CANCELLABLE",
         "error_code": "BOOKING_NOT_CANCELLABLE"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 409,
         "headers": {
@@ -12553,7 +12553,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "165",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -12620,7 +12620,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-067",
@@ -12642,7 +12642,7 @@
         "named_example": "ALREADY_CANCELLED",
         "error_code": "ALREADY_CANCELLED"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 409,
         "headers": {
@@ -12652,7 +12652,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "111",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -12719,7 +12719,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-068",
@@ -12741,7 +12741,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -12751,7 +12751,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -12839,7 +12839,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-069",
@@ -12861,7 +12861,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -12871,7 +12871,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -12959,7 +12959,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-070",
@@ -12981,7 +12981,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -12991,7 +12991,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -13079,7 +13079,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-071",
@@ -13101,7 +13101,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -13111,7 +13111,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -13199,7 +13199,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-072",
@@ -13221,7 +13221,7 @@
         "named_example": "CAR_HAS_RELATED_RECORDS",
         "error_code": "CAR_HAS_RELATED_RECORDS"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 409,
         "headers": {
@@ -13231,7 +13231,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "131",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -13298,7 +13298,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-073",
@@ -13320,7 +13320,7 @@
         "named_example": "CAR_HAS_RELATED_RECORDS",
         "error_code": "CAR_HAS_RELATED_RECORDS"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 409,
         "headers": {
@@ -13330,7 +13330,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "131",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -13397,7 +13397,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-074",
@@ -13419,7 +13419,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -13429,7 +13429,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -13517,7 +13517,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-075",
@@ -13539,7 +13539,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -13549,7 +13549,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -13637,7 +13637,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-076",
@@ -13659,7 +13659,7 @@
         "named_example": "SERVICE_PERIOD_CONFLICT",
         "error_code": "SERVICE_PERIOD_CONFLICT"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 409,
         "headers": {
@@ -13669,7 +13669,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "162",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -13736,7 +13736,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-077",
@@ -13758,7 +13758,7 @@
         "named_example": "SERVICE_PERIOD_CONFLICT",
         "error_code": "SERVICE_PERIOD_CONFLICT"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 409,
         "headers": {
@@ -13768,7 +13768,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "162",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -13835,7 +13835,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-078",
@@ -13857,7 +13857,7 @@
         "named_example": "SERVICE_PERIOD_CONFLICT",
         "error_code": "SERVICE_PERIOD_CONFLICT"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 409,
         "headers": {
@@ -13867,7 +13867,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "162",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -13934,7 +13934,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-079",
@@ -13956,7 +13956,7 @@
         "named_example": "SERVICE_PERIOD_CONFLICT",
         "error_code": "SERVICE_PERIOD_CONFLICT"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 409,
         "headers": {
@@ -13966,7 +13966,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "162",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -14033,7 +14033,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-080",
@@ -14055,7 +14055,7 @@
         "named_example": "SERVICE_PERIOD_CONFLICT",
         "error_code": "SERVICE_PERIOD_CONFLICT"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 409,
         "headers": {
@@ -14065,7 +14065,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "162",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -14132,7 +14132,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-081",
@@ -14154,7 +14154,7 @@
         "named_example": "SERVICE_PERIOD_ALREADY_STARTED",
         "error_code": "SERVICE_PERIOD_ALREADY_STARTED"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 409,
         "headers": {
@@ -14164,7 +14164,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "131",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -14231,7 +14231,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-082",
@@ -14253,7 +14253,7 @@
         "named_example": "SERVICE_PERIOD_ALREADY_STARTED",
         "error_code": "SERVICE_PERIOD_ALREADY_STARTED"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 409,
         "headers": {
@@ -14263,7 +14263,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "131",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -14330,7 +14330,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-083",
@@ -14352,7 +14352,7 @@
         "named_example": "SERVICE_PERIOD_ALREADY_STARTED",
         "error_code": "SERVICE_PERIOD_ALREADY_STARTED"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 409,
         "headers": {
@@ -14362,7 +14362,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "131",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -14429,7 +14429,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-084",
@@ -14451,7 +14451,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -14461,7 +14461,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:49 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -14549,7 +14549,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:49+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-085",
@@ -14571,7 +14571,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:49+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -14581,7 +14581,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:50 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -14669,7 +14669,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:50+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-086",
@@ -14691,7 +14691,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:50+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -14701,7 +14701,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:50 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -14789,7 +14789,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:50+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-087",
@@ -14811,7 +14811,7 @@
         "named_example": "NOT_FOUND",
         "error_code": "NOT_FOUND"
       },
-      "started_at": "2026-10-29T17:09:50+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 404,
         "headers": {
@@ -14821,7 +14821,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "91",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:50 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -14888,7 +14888,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:50+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-088",
@@ -14910,7 +14910,7 @@
         "named_example": "NOT_FOUND",
         "error_code": "NOT_FOUND"
       },
-      "started_at": "2026-10-29T17:09:50+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 404,
         "headers": {
@@ -14920,7 +14920,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "91",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:50 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -14987,7 +14987,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:50+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-089",
@@ -15009,7 +15009,7 @@
         "named_example": "NOT_FOUND",
         "error_code": "NOT_FOUND"
       },
-      "started_at": "2026-10-29T17:09:50+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 404,
         "headers": {
@@ -15019,7 +15019,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "91",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:50 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -15086,7 +15086,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:50+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-090",
@@ -15108,7 +15108,7 @@
         "named_example": "NOT_FOUND",
         "error_code": "NOT_FOUND"
       },
-      "started_at": "2026-10-29T17:09:50+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 404,
         "headers": {
@@ -15118,7 +15118,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "91",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:50 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -15185,7 +15185,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:50+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-091",
@@ -15207,7 +15207,7 @@
         "named_example": "NOT_FOUND",
         "error_code": "NOT_FOUND"
       },
-      "started_at": "2026-10-29T17:09:50+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 404,
         "headers": {
@@ -15217,7 +15217,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "91",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:50 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -15284,7 +15284,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:50+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-092",
@@ -15306,7 +15306,7 @@
         "named_example": "NOT_FOUND",
         "error_code": "NOT_FOUND"
       },
-      "started_at": "2026-10-29T17:09:50+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 404,
         "headers": {
@@ -15316,7 +15316,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "91",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:50 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -15383,7 +15383,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:50+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-093",
@@ -15405,7 +15405,7 @@
         "named_example": "NOT_FOUND",
         "error_code": "NOT_FOUND"
       },
-      "started_at": "2026-10-29T17:09:50+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 404,
         "headers": {
@@ -15415,7 +15415,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "91",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:50 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -15482,7 +15482,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:50+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-094",
@@ -15504,7 +15504,7 @@
         "named_example": "METHOD_NOT_ALLOWED",
         "error_code": "METHOD_NOT_ALLOWED"
       },
-      "started_at": "2026-10-29T17:09:50+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 405,
         "headers": {
@@ -15515,7 +15515,7 @@
           "Allow": "GET",
           "Content-Length": "141",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:50 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -15603,7 +15603,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:50+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-095",
@@ -15625,7 +15625,7 @@
         "named_example": "AUTHENTICATION_REQUIRED",
         "error_code": "AUTHENTICATION_REQUIRED"
       },
-      "started_at": "2026-10-29T17:09:50+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 401,
         "headers": {
@@ -15635,7 +15635,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "127",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:50 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Www-Authenticate": "Bearer",
           "Connection": "close"
@@ -15720,7 +15720,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:50+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-096",
@@ -15742,7 +15742,7 @@
         "named_example": "AUTHENTICATION_REQUIRED",
         "error_code": "AUTHENTICATION_REQUIRED"
       },
-      "started_at": "2026-10-29T17:09:50+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 401,
         "headers": {
@@ -15752,7 +15752,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "127",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:50 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Www-Authenticate": "Bearer",
           "Connection": "close"
@@ -15837,7 +15837,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:50+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-097",
@@ -15859,7 +15859,7 @@
         "named_example": "AUTHENTICATION_REQUIRED",
         "error_code": "AUTHENTICATION_REQUIRED"
       },
-      "started_at": "2026-10-29T17:09:50+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 401,
         "headers": {
@@ -15869,7 +15869,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "127",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:50 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Www-Authenticate": "Bearer",
           "Connection": "close"
@@ -15954,7 +15954,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:50+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-098",
@@ -15976,7 +15976,7 @@
         "named_example": "AUTHENTICATION_REQUIRED",
         "error_code": "AUTHENTICATION_REQUIRED"
       },
-      "started_at": "2026-10-29T17:09:50+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 401,
         "headers": {
@@ -15986,7 +15986,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "127",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:50 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Www-Authenticate": "Bearer",
           "Connection": "close"
@@ -16071,7 +16071,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:50+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-099",
@@ -16093,7 +16093,7 @@
         "named_example": "AUTHENTICATION_REQUIRED",
         "error_code": "AUTHENTICATION_REQUIRED"
       },
-      "started_at": "2026-10-29T17:09:50+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 401,
         "headers": {
@@ -16103,7 +16103,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "127",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:50 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Www-Authenticate": "Bearer",
           "Connection": "close"
@@ -16188,7 +16188,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:50+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-100",
@@ -16210,7 +16210,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:50+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -16220,7 +16220,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:50 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -16308,7 +16308,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:50+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-101",
@@ -16330,7 +16330,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:50+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -16340,7 +16340,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:50 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -16428,7 +16428,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:50+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-102",
@@ -16450,7 +16450,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:50+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -16460,7 +16460,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:50 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -16548,7 +16548,7 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:50+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     },
     {
       "id": "NEG-103",
@@ -16570,7 +16570,7 @@
         "named_example": "VALIDATION_ERROR",
         "error_code": "VALIDATION_ERROR"
       },
-      "started_at": "2026-10-29T17:09:50+01:00",
+      "started_at": "2026-11-06T18:22:53+01:00",
       "actual": {
         "status": 422,
         "headers": {
@@ -16580,7 +16580,7 @@
           "Access-Control-Expose-Headers": "*",
           "Content-Length": "223",
           "Content-Type": "application/json",
-          "Date": "Thu, 29 Oct 2026 16:09:50 GMT",
+          "Date": "Fri, 06 Nov 2026 17:22:53 GMT",
           "Via": "1.1 Caddy",
           "Connection": "close"
         },
@@ -16668,31 +16668,31 @@
         }
       ],
       "result": "PASS",
-      "finished_at": "2026-10-29T17:09:50+01:00"
+      "finished_at": "2026-11-06T18:22:53+01:00"
     }
   ],
   "baseline_evidence": {
-    "file": "api\\history\\pre-api-gate\\scenario-validation-results.json",
-    "sha256": "98a2fe7a88d92b2b7a26506caa7cad121f5a3d37df414f578609a1a039992861",
+    "file": "api\\history\\addendum-001-baseline\\scenario-validation-results.json",
+    "sha256": "384cd239f9574298cbf614061a89f7d767ec3b7d6f9b0da66d4fca5e6d4a9c14",
     "result": "PASS",
     "summary": {
-      "attempted": 151,
-      "pass": 151,
+      "attempted": 135,
+      "pass": 135,
       "fail": 0,
       "by_kind": {
         "positive": {
-          "attempted": 48,
-          "pass": 48,
+          "attempted": 41,
+          "pass": 41,
           "fail": 0
         },
         "negative_static": {
-          "attempted": 103,
-          "pass": 103,
+          "attempted": 94,
+          "pass": 94,
           "fail": 0
         }
       },
       "assertions": {
-        "PASS": 1018,
+        "PASS": 905,
         "NOT_APPLICABLE": 6
       }
     },
@@ -16725,5 +16725,5 @@
     }
   },
   "result": "PASS",
-  "finished_at": "2026-10-29T17:09:50+01:00"
+  "finished_at": "2026-11-06T18:22:53+01:00"
 }
