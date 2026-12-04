@@ -9,6 +9,7 @@ let flash = "";
 let afterLogin = "";
 let loginEmail = "";
 let lastRoute;
+let viewController;
 
 const routes = [
   [/^\/$/, catalog],
@@ -55,6 +56,9 @@ function updateNavigation(role, path) {
 }
 
 async function render() {
+  viewController?.abort();
+  viewController = new AbortController();
+  const { signal } = viewController;
   const id = ++view;
   const route = location.hash.slice(1) || "/";
   const [path, query] = route.split("?", 2);
@@ -111,7 +115,7 @@ async function render() {
     }
   };
   const context = {
-    api, role, screen, current, run, params: new URLSearchParams(query), loginEmail,
+    api, role, screen, current, run, signal, params: new URLSearchParams(query), loginEmail,
     notify: (message, kind) => notice(status, message, kind),
     go: (path, message) => { if (current()) go(path, message); },
     signIn: (path, message, email) => { if (current()) signIn(path, message, email); },

@@ -2,6 +2,7 @@ import {
   actionLink, carName, confirmAction, endpoint, escape, field, kyivHint, money,
   nowInKyiv, onSubmit, parameters, periodFields, periodText, readPeriod,
 } from "./common.js";
+import { photoEditor } from "./photos.js";
 
 const carEndpoint = (id) => `/cars/${endpoint(id)}`;
 const fleetPath = (id) => `/fleet/${endpoint(id)}`;
@@ -44,7 +45,9 @@ export async function fleet(context) {
 export async function editCar(context, id) {
   const { api, screen } = context;
   const path = id ? carEndpoint(id) : "/cars";
-  const item = id ? await api(path) : null;
+  const [item, { items: photos }] = id
+    ? await Promise.all([api(path), api(`${path}/photos`)])
+    : [null, { items: [] }];
   screen.innerHTML = `<div class="screen">
     <a class="back" href="#/fleet">Автопарк</a>
     <section class="card">
@@ -58,6 +61,15 @@ export async function editCar(context, id) {
           <legend>Характеристики</legend>
           <div class="stack" id="characteristics"></div>
           <div class="actions"><button type="button" class="secondary" id="add-characteristic">Додати характеристику</button></div>
+        </fieldset>
+        <fieldset class="stack">
+          <legend>Фотографії</legend>
+          <label class="field" for="photo-files">Вибрати фото з комп’ютера</label>
+          <input id="photo-files" type="file" accept="image/jpeg,image/png,image/webp,.jpeg,.jpg,.png,.webp"
+            multiple aria-describedby="photo-help photo-status">
+          <p id="photo-help" class="muted">До 5 фото. JPEG, PNG або WebP, до 5 МБ на файл.</p>
+          <p id="photo-status" class="notice error" role="status"></p>
+          <ul id="photo-previews" class="photo-grid"></ul>
         </fieldset>
         <div class="actions">
           <button>Зберегти</button>
@@ -84,6 +96,7 @@ export async function editCar(context, id) {
   entries.forEach(([key, value]) => addRow(key, value));
   screen.querySelector("#add-characteristic").onclick = () => addRow().querySelector("input").focus();
   const form = screen.querySelector("form");
+  const withPhotos = photoEditor(context, photos, item?.hidden);
   form.onsubmit = (event) => {
     event.preventDefault();
     const data = new FormData(form);
@@ -103,7 +116,7 @@ export async function editCar(context, id) {
         characteristics: Object.fromEntries(names.map((name, index) => [name, values[index]])),
         dailyRate: `${whole}.${fraction.padEnd(2, "0")}`,
       };
-      await api(path, { method: item ? "PATCH" : "POST", body });
+      await api(path, { method: item ? "PATCH" : "POST", body: withPhotos(body) });
       context.go("/fleet", item ? "Зміни збережено." : "Авто додано.");
     });
   };

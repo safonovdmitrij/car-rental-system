@@ -15,11 +15,15 @@ const errorMessages = {
   CANCELLATION_DEADLINE_PASSED: "Строк скасування бронювання минув.",
   BOOKING_NOT_CANCELLABLE: "Бронювання вже почалося або завершилося.",
   CAR_HAS_RELATED_RECORDS: "Авто має пов’язані записи. Його можна приховати з каталогу.",
+  INVALID_CAR_PHOTO: "Виберіть справне зображення JPEG, PNG або WebP.",
+  CAR_PHOTO_TOO_LARGE: "Кожне фото має бути розміром до 5 МБ.",
+  CAR_PHOTOS_CHANGED: "Фото вже змінилися. Відкрийте форму редагування ще раз.",
   SERVICE_PERIOD_CONFLICT: "Службовий період конфліктує з бронюванням або іншим службовим періодом. Виберіть інші дати.",
   SERVICE_PERIOD_ALREADY_STARTED: "Службовий період уже почався. Зміни для нього недоступні.",
   VALIDATION_ERROR: "Перевірте введені дані.",
 };
 const fieldErrors = {
+  photos: "Перевірте вибрані фото. До одного авто можна додати до 5 фото.",
   period: "Перевірте дати, години та допустиму тривалість періоду.",
   currentPassword: "Перевірте поточний пароль.",
   priceConfirmationToken: "Розрахуйте вартість ще раз.",
@@ -53,11 +57,12 @@ export async function api(path, { method = "GET", body, authenticated = true } =
   const headers = { Accept: "application/json" };
   const token = authenticated && readSession()?.accessToken;
   if (token) headers.Authorization = `Bearer ${token}`;
-  if (body !== undefined) headers["Content-Type"] = "application/json";
+  const multipart = body instanceof FormData;
+  if (body !== undefined && !multipart) headers["Content-Type"] = "application/json";
   let response;
   try {
     response = await fetch(`/api/v1${path}`, {
-      method, headers, body: JSON.stringify(body), cache: "no-store",
+      method, headers, body: multipart ? body : JSON.stringify(body), cache: "no-store",
     });
   } catch {
     throw new Error("Не вдалося з’єднатися із сервером. Спробуйте ще раз.");

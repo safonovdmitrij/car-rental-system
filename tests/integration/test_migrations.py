@@ -34,6 +34,7 @@ def test_empty_database_upgrade_is_repeatable_and_preserves_data():
             'alembic_version',
             'accounts',
             'cars',
+            'car_photos',
             'occupations',
             'login_sessions',
             'quotes',

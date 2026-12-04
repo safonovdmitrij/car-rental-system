@@ -5,10 +5,12 @@ from sqlalchemy import (
     Boolean,
     DateTime,
     ForeignKey,
+    Index,
     Integer,
     JSON,
     String,
     Text,
+    text,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
@@ -26,6 +28,26 @@ class Car(Base):
     daily_rate: Mapped[str] = mapped_column(Text)
     hidden: Mapped[bool] = mapped_column(Boolean, default=False)
     rate_version: Mapped[int] = mapped_column(Integer, default=0)
+
+
+class CarPhoto(Base):
+    """Link an image stored on disk to a car."""
+
+    __tablename__ = "car_photos"
+    __table_args__ = (
+        Index(
+            "uq_car_photos_primary",
+            "car_id",
+            unique=True,
+            postgresql_where=text("is_primary"),
+        ),
+    )
+    id: Mapped[str] = mapped_column(String, primary_key=True)
+    car_id: Mapped[str] = mapped_column(
+        ForeignKey("cars.id", ondelete="CASCADE"), index=True,
+    )
+    media_type: Mapped[str] = mapped_column(String)
+    is_primary: Mapped[bool] = mapped_column(Boolean, default=False)
 
 
 class Occupation(Base):

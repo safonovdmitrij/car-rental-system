@@ -17,6 +17,14 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from car_rental.catalog_api import ApiFailure, create_catalog_app, invalid
+from car_rental.car_photos import (
+    add_photo_routes,
+    photo_directory,
+    photo_form,
+    photos_for_car,
+    remove_photo_files,
+    save_car_photos,
+)
 from car_rental.storage import (
     Account,
     LoginSession,
@@ -69,6 +77,10 @@ async def body(request, allowed, required=()):
         data = await request.json()
     except (ValueError, UnicodeError):
         raise ApiFailure(400, 'BAD_REQUEST')
+    return validate_body(request, data, allowed, required)
+
+
+def validate_body(request, data, allowed, required=()):
     if not isinstance(
         data,
         dict,
@@ -200,6 +212,8 @@ def create_app(engine, now=None, event_stream=None):
         name='ui',
     )
     app.state.now = now or (lambda: datetime.now(timezone.utc))
+    photos_dir = photo_directory()
+    add_photo_routes(app, engine, photos_dir, authenticate)
 
     def audit(event, result='success'):
         JsonEventLogger(sys.stdout).emit(event, result)
@@ -607,11 +621,16 @@ def create_app(engine, now=None, event_stream=None):
     async def create_car(request: Request):
         with Session(engine) as s:
             authenticate(s, request, app.state.now(), ('administrator',))
-            data = await body(
-                request,
-                ('characteristics', 'dailyRate', 'hidden'),
-                ('characteristics', 'dailyRate'),
-            )
+            allowed = ('characteristics', 'dailyRate', 'hidden')
+            required = ('characteristics', 'dailyRate')
+            changes = None
+            if request.headers.get('content-type', '').lower().startswith('multipart/form-data;'):
+                data, changes = await photo_form(request)
+                data = validate_body(request, data, allowed, required)
+                if changes.previous:
+                    invalid('photos')
+            else:
+                data = await body(request, allowed, required)
             car = Car(
                 id=uuid4().hex,
                 characteristics=data['characteristics'],
@@ -619,7 +638,11 @@ def create_app(engine, now=None, event_stream=None):
                 hidden=data.get('hidden', False),
             )
             s.add(car)
-            s.commit()
+            if changes is None:
+                s.commit()
+            else:
+                s.flush()
+                save_car_photos(s, car, changes, photos_dir)
             audit('car.created')
             return JSONResponse(
                 admin_car_view(s, car),
@@ -631,6 +654,12 @@ def create_app(engine, now=None, event_stream=None):
     async def patch_car(car_id: str, request: Request):
         with Session(engine) as s:
             authenticate(s, request, app.state.now(), ('administrator',))
+            allowed = ('characteristics', 'dailyRate', 'hidden')
+            changes = None
+            if request.headers.get('content-type', '').lower().startswith('multipart/form-data;'):
+                data, changes = await photo_form(request)
+                if data != {}:
+                    data = validate_body(request, data, allowed)
             car = s.scalar(
                 select(Car).where(
                     Car.id == car_id
@@ -638,12 +667,10 @@ def create_app(engine, now=None, event_stream=None):
             )
             if car is None:
                 raise ApiFailure(404, 'NOT_FOUND')
-            data = await body(
-                request,
-                ('characteristics', 'dailyRate', 'hidden'),
-            )
-            if not data:
-                invalid('request')
+            if changes is None:
+                data = await body(request, allowed)
+                if not data:
+                    invalid('request')
             if 'characteristics' in data:
                 car.characteristics = data['characteristics']
             if 'dailyRate' in data and data['dailyRate'] != car.daily_rate:
@@ -651,7 +678,10 @@ def create_app(engine, now=None, event_stream=None):
                 car.rate_version += 1
             if 'hidden' in data:
                 car.hidden = data['hidden']
-            s.commit()
+            if changes is None:
+                s.commit()
+            else:
+                save_car_photos(s, car, changes, photos_dir)
             audit('car.updated')
             projected = admin_car_view(s, car)
             warning = [
@@ -683,8 +713,10 @@ def create_app(engine, now=None, event_stream=None):
                 ).limit(1)
             ) is not None:
                 raise ApiFailure(409, 'CAR_HAS_RELATED_RECORDS')
+            paths = [photos_dir / photo.id for photo in photos_for_car(s, car_id)]
             s.delete(car)
             s.commit()
+            remove_photo_files(paths)
             audit('car.deleted')
             return Response(status_code=204)
 

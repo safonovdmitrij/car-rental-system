@@ -101,6 +101,21 @@ dl { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr)
 dt { font-weight: 650; }
 dd { margin: 0; overflow-wrap: anywhere; }
 .characteristic { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; gap: .55rem; }
+.photo-frame {
+  display: block; width: 100%; aspect-ratio: 16 / 10;
+  object-fit: cover; background: var(--panel); border-radius: .45rem;
+}
+.photo-placeholder { display: grid; place-items: center; color: var(--muted); }
+.photo-grid, .car-gallery {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .75rem;
+}
+.photo-grid { padding: 0; margin: 0; list-style: none; }
+.photo-grid:empty { display: none; }
+.photo-preview { display: grid; gap: .45rem; align-content: start; }
+.photo-choice { display: flex; align-items: center; gap: .4rem; font-size: .9rem; }
+.photo-choice input[type="radio"] { width: auto; margin: 0; }
+.car-gallery .photo-frame { object-fit: contain; }
+.car-gallery .photo-frame:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
 @media (max-width: 36rem) {
   .header-inner { gap: .25rem 1rem; }
   nav { gap: .35rem .7rem; }

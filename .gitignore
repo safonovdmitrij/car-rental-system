@@ -9,3 +9,4 @@ __pycache__/
 *.py[cod]
 /.env.test
 /logs/runtime/
+/.car-photos/

@@ -2,6 +2,7 @@ import {
   actionLink, carName, confirmAction, details, endpoint, escape, eventTime, field,
   kyivHint, money, notice, onSubmit, parameters, periodFields, periodText, readPeriod,
 } from "./common.js";
+import { loadPhotos, photoImage } from "./photos.js";
 
 let filters = {};
 
@@ -28,16 +29,20 @@ export async function catalog(context) {
     count.textContent = "Пошук…";
     results.replaceChildren();
     try {
-      const { items } = await api(`/cars${parameters(criteria)}`);
+      const [{ items }, { items: photos }] = await Promise.all([
+        api(`/cars${parameters(criteria)}`), api("/car-photos"),
+      ]);
       count.textContent = `Знайдено: ${items.length}`;
       const dates = parameters({ startsAt: criteria.startsAt, endsAt: criteria.endsAt });
       results.innerHTML = items.length
         ? `<div class="cards">${items.map((item) => `<article class="card">
+            ${photoImage(Object.hasOwn(photos, item.id) && photos[item.id].url, carName(item))}
             <h3>${escape(carName(item))}</h3>
             <p class="muted">${money(item.dailyRate)} / доба</p>
             <div class="actions">${actionLink("Переглянути авто", `/cars/${endpoint(item.id)}${dates}`)}</div>
           </article>`).join("")}</div>`
         : '<p class="card">Авто за цими параметрами не знайдено. Змініть марку або період і повторіть пошук.</p>';
+      loadPhotos(results, context.signal);
     } finally {
       if (count.textContent === "Пошук…") count.textContent = "";
     }
@@ -52,7 +57,7 @@ export async function catalog(context) {
 export async function car(context, id) {
   const { screen, api, role } = context;
   const path = `/cars/${endpoint(id)}`;
-  const item = await api(path);
+  const [item, { items: photos }] = await Promise.all([api(path), api(`${path}/photos`)]);
   const period = {
     startsAt: context.params.get("startsAt") || "",
     endsAt: context.params.get("endsAt") || "",
@@ -62,6 +67,10 @@ export async function car(context, id) {
     <a class="back" href="#/">Каталог</a>
     <article class="card">
       <h1>${escape(carName(item))}</h1>
+      <div class="car-gallery" aria-label="Фотографії авто">
+        ${photos.length ? photos.map(({ url }, index) =>
+    photoImage(url, `${carName(item)} — фото ${index + 1}`, item.hidden)).join("") : photoImage()}
+      </div>
       <p class="price">${money(item.dailyRate)} / доба</p>
       ${details(Object.entries(item.characteristics))}
       <form class="stack space-top">
@@ -73,6 +82,7 @@ export async function car(context, id) {
       <div id="quote"></div>
     </article>
   </div>`;
+  loadPhotos(screen, context.signal);
   const form = screen.querySelector("form");
   const availability = screen.querySelector("#availability");
   const quotePanel = screen.querySelector("#quote");
