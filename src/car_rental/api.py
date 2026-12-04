@@ -4,12 +4,14 @@ from hashlib import sha256
 import secrets
 import sys
 from math import ceil
+from pathlib import Path
 from uuid import uuid4
 
 from argon2 import PasswordHasher
 from argon2.exceptions import VerificationError
 from fastapi import Request, Response
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import select, update, func
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -192,6 +194,11 @@ def create_app(engine, now=None, event_stream=None):
     events in a writable text stream. Apply migrations separately.
     """
     app = create_catalog_app(engine, event_stream)
+    app.mount(
+        '/ui',
+        StaticFiles(directory=Path(__file__).with_name('ui'), html=True),
+        name='ui',
+    )
     app.state.now = now or (lambda: datetime.now(timezone.utc))
 
     def audit(event, result='success'):
