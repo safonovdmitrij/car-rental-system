@@ -21,16 +21,16 @@ $env:PYTEST_DISABLE_PLUGIN_AUTOLOAD = '1'
 
 ## Окремий тестовий PostgreSQL
 
-Створено кластер **лише в `.backend-setup/postgres-test`**, loopback:55432, роль car_rental_test. Робочий PostgreSQL-сервіс не використовувався. Після фінальних тестів власний тестовий процес зупинено, файли збережено; перевірити або запустити його можна встановленими бінарними файлами:
+Інтеграційні тести використовують кластер у `.backend-setup/postgres-test` на `127.0.0.1:55432` з роллю `car_rental_test`. У чистому checkout задайте шлях до `bin` PostgreSQL і один раз ініціалізуйте каталог. Запустіть сервер і залиште це вікно PowerShell відкритим на час тестів.
 
 ```powershell
-$testPgBin = 'D:\IDE\postgres\bin'
-& "$testPgBin\pg_ctl.exe" -D .backend-setup/postgres-test status
-# Якщо він зупинений:
-& "$testPgBin\pg_ctl.exe" -D .backend-setup/postgres-test -l .backend-setup/postgres-test.log -o '-h 127.0.0.1 -p 55432' -w start
+$testPgBin = 'C:\Program Files\PostgreSQL\18\bin'
+New-Item -ItemType Directory -Force .backend-setup | Out-Null
+& "$testPgBin\initdb.exe" -D .backend-setup/postgres-test -U car_rental_test --encoding=UTF8 --auth=trust
+& "$testPgBin\postgres.exe" -D .backend-setup/postgres-test -h 127.0.0.1 -p 55432
 ```
 
-Для чистого checkout спочатку створити цей каталог через initdb із новим окремим data_directory; не ініціалізувати наявні дані. Локальний disposable-кластер використовує trust тільки для синтетичних даних; це не production-конфігурація. [.env.test.example](../.env.test.example) задає TEST_DATABASE_URL; `.env.test` автоматично не завантажується. Фікстури перевіряють SHOW data_directory, відмовляються писати поза зазначеним кластером і створюють UUID-схеми через Alembic. SQLite не використовується.
+Для наступного запуску достатньо команди `postgres.exe`. Локальний кластер використовує `trust` для синтетичних даних. Фікстури перевіряють `SHOW data_directory` і створюють тимчасові схеми через Alembic. Приклад `TEST_DATABASE_URL` є в [.env.test.example](../.env.test.example). Задайте змінну в PowerShell, якщо потрібен цей параметр явно.
 
 ## Міграції й застосунок
 
