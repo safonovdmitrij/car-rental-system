@@ -8,6 +8,26 @@ All prices are in euros (EUR).
 
 [Backend setup](docs/backend-setup.md) · [API user guide](docs/user-guide.md) · [API reference](docs/api-reference.md) · [OpenAPI contract](api/openapi.yaml)
 
+## Screenshots
+
+[Browse all screenshots](docs/screenshots), including brand search, date selection, the unavailable-car message, and the admin car editor.
+
+### Car catalog
+
+![Car catalog with search filters and daily rates](docs/screenshots/Car%20catalog.jpg)
+
+### Car details
+
+![Car details with a photo gallery, specifications, and daily rate](docs/screenshots/Car%20details.jpg)
+
+### Rental quote
+
+![Rental quote showing seven days at €35 per day, for a total of €245](docs/screenshots/Rental%20quote.jpg)
+
+### Confirmed booking
+
+![Confirmed booking showing rental dates, total cost, and cancellation deadline](docs/screenshots/Confirmed%20booking.jpg)
+
 ## Quick Start
 
 Run these commands from the repository root in Windows PowerShell. Use Python 3.14 on Windows x64 and install PostgreSQL 18. The PostgreSQL commands below create a local demo cluster that trusts loopback connections.
