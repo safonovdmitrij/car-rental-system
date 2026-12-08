@@ -1,0 +1,116 @@
+[
+  {
+    "id": "3424d95631b64745ac21e8a978ee9586",
+    "car_id": "013cff76206e479bb9df2a3fd872fe06",
+    "media_type": "image/jpeg",
+    "is_primary": true
+  },
+  {
+    "id": "4843d774fe9d44969e9f67bd5063bc1c",
+    "car_id": "013cff76206e479bb9df2a3fd872fe06",
+    "media_type": "image/jpeg",
+    "is_primary": false
+  },
+  {
+    "id": "8622c4bae9694b35a1c1aafb4f6fdc42",
+    "car_id": "013cff76206e479bb9df2a3fd872fe06",
+    "media_type": "image/jpeg",
+    "is_primary": false
+  },
+  {
+    "id": "88305499eebf4cb3a676cd41b5096f32",
+    "car_id": "013cff76206e479bb9df2a3fd872fe06",
+    "media_type": "image/jpeg",
+    "is_primary": false
+  },
+  {
+    "id": "cb5c64dee84245298ea733ddcbdc591a",
+    "car_id": "013cff76206e479bb9df2a3fd872fe06",
+    "media_type": "image/jpeg",
+    "is_primary": false
+  },
+  {
+    "id": "098b22de12ea45738025059023b9b2c0",
+    "car_id": "43a0c5e25692456383376b3508e1fed0",
+    "media_type": "image/jpeg",
+    "is_primary": true
+  },
+  {
+    "id": "d691099e4f914fe8b4592580d54f7517",
+    "car_id": "4c517bd836f2478aba6bfae707721a5f",
+    "media_type": "image/jpeg",
+    "is_primary": true
+  },
+  {
+    "id": "31125c59e0b14f8cb02f2987894d5e80",
+    "car_id": "4c517bd836f2478aba6bfae707721a5f",
+    "media_type": "image/jpeg",
+    "is_primary": false
+  },
+  {
+    "id": "7c64d943a0c64f2d93165b5c062ea6d2",
+    "car_id": "4c517bd836f2478aba6bfae707721a5f",
+    "media_type": "image/jpeg",
+    "is_primary": false
+  },
+  {
+    "id": "b4a11ec296844d67ba923e14ae6f6ab6",
+    "car_id": "4c517bd836f2478aba6bfae707721a5f",
+    "media_type": "image/jpeg",
+    "is_primary": false
+  },
+  {
+    "id": "5b01b844428644d283e322bb0182c80a",
+    "car_id": "7ecc9bcf9fc346debeceaaefa5b5af71",
+    "media_type": "image/jpeg",
+    "is_primary": true
+  },
+  {
+    "id": "1a604b4e87d64b97acd018ed04e8bdf2",
+    "car_id": "7ecc9bcf9fc346debeceaaefa5b5af71",
+    "media_type": "image/webp",
+    "is_primary": false
+  },
+  {
+    "id": "33669e1a75be490ebfc824bbc82a5df6",
+    "car_id": "7ecc9bcf9fc346debeceaaefa5b5af71",
+    "media_type": "image/webp",
+    "is_primary": false
+  },
+  {
+    "id": "816360e27c964590b9eb5806b995c3b7",
+    "car_id": "7ecc9bcf9fc346debeceaaefa5b5af71",
+    "media_type": "image/webp",
+    "is_primary": false
+  },
+  {
+    "id": "87c0a30793b14d34853cdbb49f94a76a",
+    "car_id": "7ecc9bcf9fc346debeceaaefa5b5af71",
+    "media_type": "image/jpeg",
+    "is_primary": false
+  },
+  {
+    "id": "3d3ae792cc834e74a196e9dc50ee85b3",
+    "car_id": "a200b396b2d74c7c86392237284bfce8",
+    "media_type": "image/jpeg",
+    "is_primary": true
+  },
+  {
+    "id": "83f56cecd86d4e4fbc4a124c2acb7583",
+    "car_id": "a200b396b2d74c7c86392237284bfce8",
+    "media_type": "image/webp",
+    "is_primary": false
+  },
+  {
+    "id": "a54b8236d8b543bb85dbff7e0386c8e2",
+    "car_id": "a200b396b2d74c7c86392237284bfce8",
+    "media_type": "image/jpeg",
+    "is_primary": false
+  },
+  {
+    "id": "d75550126fcf42c4828e898b77fb0904",
+    "car_id": "a200b396b2d74c7c86392237284bfce8",
+    "media_type": "image/jpeg",
+    "is_primary": false
+  }
+]
