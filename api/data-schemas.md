@@ -25,7 +25,7 @@
 | Timezone | string | За схемою | Лише Europe/Kyiv, також для службових періодів |
 | Money | string | За схемою | Десятковий запис із двома знаками після крапки, наприклад 1250.00; не JSON number, без експоненти; без довільної верхньої межі |
 | DailyRate | Money | За схемою | Числове значення > 0; перевірка точної десяткової величини, без перетворення у двійковий float |
-| Currency | string | За схемою | Лише UAH |
+| Currency | string | За схемою | Лише EUR |
 | BillableDays | integer | За схемою | Від 1 до 30 включно |
 | FutureBookingsCount | integer | За схемою | ≥ 0 |
 | BookingStatus | string | За схемою | confirmed, active, completed, cancelled |
@@ -109,7 +109,7 @@
 | id | Id | Так | Конкретне авто |
 | characteristics | Characteristics | Так | Збережені характеристики |
 | dailyRate | DailyRate | Так | Поточний добовий тариф |
-| currency | Currency | Так | UAH |
+| currency | Currency | Так | EUR |
 
 Немає hidden, futureBookingsCount, службових причин або поля available. Доступність повертається окремою схемою.
 
@@ -120,7 +120,7 @@
 | id | Id | Так | Як у PublicCar |
 | characteristics | Characteristics | Так | Як у PublicCar |
 | dailyRate | DailyRate | Так | Поточний тариф |
-| currency | Currency | Так | UAH |
+| currency | Currency | Так | EUR |
 | hidden | boolean | Так | Приховане з каталогу |
 | futureBookingsCount | FutureBookingsCount | Так | Кількість підтверджених бронювань з початком строго після поточного серверного часу |
 
@@ -203,7 +203,7 @@
 | dailyRate | DailyRate | Так | Показаний поточний тариф |
 | billableDays | BillableDays | Так | Розраховані оплачувані доби |
 | totalPrice | Money | Так | Серверний результат множення тарифу на оплачувані доби |
-| currency | Currency | Так | UAH |
+| currency | Currency | Так | EUR |
 | priceConfirmationToken | Token | Так | Підтвердження показаної ціни для конкретного клієнта, авто й періоду; не резервує авто |
 
 ### BookingCreateRequest — OP-10 POST /bookings
@@ -239,7 +239,7 @@ clientId, status, dailyRate, totalPrice, billableDays, currency не прийм�
 | dailyRate | DailyRate | Так | Зафіксований тариф |
 | billableDays | BillableDays | Так | Зафіксована кількість оплачуваних діб |
 | totalPrice | Money | Так | Зафіксована загальна вартість |
-| currency | Currency | Так | UAH |
+| currency | Currency | Так | EUR |
 | clientCancellationDeadline | EventTime | Так | Обчислений момент клієнтської межі; присутній також в історії |
 | cancellation | ClientCancellation або null | Так | null до скасування; після нього — об’єкт |
 

@@ -38,20 +38,20 @@ function signIn(path, message, email = "") {
 }
 
 function updateNavigation(role, path) {
-  const links = [["/", "Каталог"]];
-  if (role === "client") links.push(["/bookings", "Мої бронювання"], ["/profile", "Профіль"]);
-  if (role === "administrator") links.push(["/fleet", "Автопарк"], ["/bookings", "Бронювання"]);
-  if (!role) links.push(["/login", "Увійти"]);
+  const links = [["/", "Catalog"]];
+  if (role === "client") links.push(["/bookings", "My Bookings"], ["/profile", "Profile"]);
+  if (role === "administrator") links.push(["/fleet", "Fleet"], ["/bookings", "Bookings"]);
+  if (!role) links.push(["/login", "Sign in"]);
   navigation.innerHTML = links.map(([href, label]) => {
     const active = path === href || (href !== "/" && path.startsWith(`${href}/`));
     return `<a href="#${href}"${active ? ' aria-current="page"' : ""}>${label}</a>`;
-  }).join("") + (role ? '<button type="button" class="secondary">Вийти</button>' : "");
+  }).join("") + (role ? '<button type="button" class="secondary">Sign out</button>' : "");
   const logout = navigation.querySelector("button");
   if (logout) logout.onclick = () => {
     saveSession(null);
     afterLogin = "";
     loginEmail = "";
-    go("/", "Ви вийшли з акаунта.");
+    go("/", "You have signed out.");
   };
 }
 
@@ -66,7 +66,7 @@ async function render() {
   const selected = routes.find(([pattern]) => pattern.test(path));
   const access = selected?.[2];
   if (!role && access && access !== "guest") {
-    signIn(route, "Увійдіть, щоб продовжити.");
+    signIn(route, "Sign in to continue.");
     return;
   }
   if (role && access === "guest") {
@@ -82,7 +82,7 @@ async function render() {
   lastRoute = route;
   const message = flash;
   flash = "";
-  main.innerHTML = '<div id="status" class="notice" role="status"></div><div id="screen"><p role="status">Завантаження…</p></div>';
+  main.innerHTML = '<div id="status" class="notice" role="status"></div><div id="screen"><p role="status">Loading…</p></div>';
   const screen = main.querySelector("#screen");
   const status = main.querySelector("#status");
   const current = () => view === id;
@@ -90,7 +90,7 @@ async function render() {
     if (!current()) return;
     if (error.code === "AUTHENTICATION_REQUIRED") {
       saveSession(null);
-      signIn(route, "Сеанс завершився. Увійдіть ще раз.");
+      signIn(route, "Your session expired. Sign in again.");
       return;
     }
     notice(status, errorText(error), "error");
@@ -120,7 +120,7 @@ async function render() {
     go: (path, message) => { if (current()) go(path, message); },
     signIn: (path, message, email) => { if (current()) signIn(path, message, email); },
     registered(email) {
-      if (current()) signIn(afterLogin, "Акаунт створено. Увійдіть, щоб продовжити.", email);
+      if (current()) signIn(afterLogin, "Account created. Sign in to continue.", email);
     },
     signedIn(session) {
       if (!current()) return;
@@ -133,14 +133,14 @@ async function render() {
     changePassword() {
       if (!current()) return;
       saveSession(null);
-      signIn("/profile", "Пароль змінено. Увійдіть із новим паролем.");
+      signIn("/profile", "Password changed. Sign in with your new password.");
     },
   };
   if (message) notice(status, message);
 
   if (!selected || (access && !["account", "guest", role].includes(access))) {
-    screen.innerHTML = `<div class="stack"><h1>${selected ? "Доступ заборонено" : "Сторінку не знайдено"}</h1>
-      <p><a href="#/">До каталогу</a></p></div>`;
+    screen.innerHTML = `<div class="stack"><h1>${selected ? "Access denied" : "Page not found"}</h1>
+      <p><a href="#/">Back to catalog</a></p></div>`;
     return;
   }
   const [pattern, renderScreen] = selected;
@@ -148,8 +148,8 @@ async function render() {
     const [, encodedId] = path.match(pattern);
     await renderScreen(context, encodedId && decodeURIComponent(encodedId));
   } catch (error) {
-    screen.innerHTML = `<div class="stack"><h1>Не вдалося завантажити сторінку</h1>
-      <p><a href="#${escape(route)}" id="retry">Спробувати ще раз</a></p></div>`;
+    screen.innerHTML = `<div class="stack"><h1>Could not load this page</h1>
+      <p><a href="#${escape(route)}" id="retry">Try again</a></p></div>`;
     screen.querySelector("#retry").onclick = (event) => {
       event.preventDefault();
       render();

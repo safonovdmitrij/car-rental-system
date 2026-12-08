@@ -22,7 +22,8 @@ def create(api, admin):
 
 def test_create_patch_hide_show_projections_and_delete(api, admin):
     id = create(api, admin)
-    assert len(api('GET', '/admin/cars', token=admin).json()['items']) == 1
+    cars = api('GET', '/admin/cars', token=admin).json()['items']
+    assert len(cars) == 1 and cars[0]['currency'] == 'EUR'
     assert 'hidden' not in api('GET', '/cars/' + id).json()
     assert 'hidden' in api('GET', '/cars/' + id, token=admin).json()
     r = api(

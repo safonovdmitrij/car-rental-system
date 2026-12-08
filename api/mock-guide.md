@@ -115,7 +115,7 @@ $quoteResponse.Content
 
 | Перевірка | Фактичний результат |
 | --- | --- |
-| GET /api/v1/cars | 200, application/json; схема й PublicCarList MATCH. Один car-example, characteristics: Марка=Porsche, Модель=911, dailyRate="1500.00", currency=UAH |
+| GET /api/v1/cars | 200, application/json; схема й PublicCarList MATCH. Один car-example, characteristics: Brand=Porsche, Model=911, dailyRate="1500.00", currency=EUR |
 | POST /api/v1/booking-quotes | 200, application/json; схема запиту й відповіді PASS, Quote MATCH. car-example; billableDays=2; totalPrice="3000.00"; priceConfirmationToken="price-confirmation-example" |
 | GET /cars на зовнішньому порту 4010 | 404 від proxy: немає погодженого префікса |
 | GET /api/v1/api/v1/cars | 404 від маршрутизації Prism: префікс подвоєно |

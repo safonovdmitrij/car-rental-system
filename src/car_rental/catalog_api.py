@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 
 from car_rental.availability import overlaps
 from car_rental.calendar import parse_local_hour
+from car_rental.pricing import CURRENCY
 from car_rental.storage import Car, Occupation
 from car_rental.observability import JsonEventLogger, RequestLoggingMiddleware
 
@@ -88,11 +89,11 @@ def catalog_brand(request):
 
 
 def matches_brand(car, brand):
-    """Match a normalized brand against the car's exact 'Марка' key.
+    """Match a normalized brand against the car's exact 'Brand' key.
 
     Trim and case-fold the stored string for an exact comparison.
     """
-    value = car.characteristics.get("Марка")
+    value = car.characteristics.get("Brand")
     return isinstance(value, str) and value.strip().casefold() == brand
 
 
@@ -101,7 +102,7 @@ def public_car_view(car):
         "id": car.id,
         "characteristics": car.characteristics,
         "dailyRate": car.daily_rate,
-        "currency": "UAH",
+        "currency": CURRENCY,
     }
 
 

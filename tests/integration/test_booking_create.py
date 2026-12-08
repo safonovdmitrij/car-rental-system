@@ -17,7 +17,7 @@ def booking_data(api, db, client_token):
             Car(
                 id='car',
                 characteristics={'model': 'Sport'},
-                daily_rate='1500.00',
+                daily_rate='35.00',
                 hidden=False,
             )
         )
@@ -44,12 +44,21 @@ def test_booking_created_with_frozen_price_and_location(
     assert r.status_code == 201 and (
         r.headers['location']
     ) == '/api/v1/bookings/' + r.json()['id']
-    assert r.json()['status'] == 'confirmed' and (
-        r.json()
-    )['totalPrice'] == '3000.00'
+    created = r.json()
+    assert created['status'] == 'confirmed'
+    assert created['totalPrice'] == '70.00'
+    assert created['currency'] == 'EUR'
+    listed = api('GET', '/bookings', token=client_token).json()['items'][0]
+    assert listed['id'] == created['id']
+    assert listed['totalPrice'] == '70.00'
+    assert listed['currency'] == 'EUR'
+    detail = api('GET', r.headers['location'].removeprefix('/api/v1'), token=client_token)
+    assert detail.json()['dailyRate'] == '35.00'
+    assert detail.json()['totalPrice'] == '70.00'
+    assert detail.json()['currency'] == 'EUR'
     with Session(db) as s:
         b = s.scalar(select(Booking))
-        assert b.daily_rate == '1500.00' and b.total == '3000.00'
+        assert b.daily_rate == '35.00' and b.total == '70.00'
 
 
 def test_two_competing_requests_one_saved_booking(
@@ -100,29 +109,40 @@ def test_quote_context_and_owner_not_forged(
         assert not list(s.scalars(select(Booking)))
 
 
-def test_rate_change_and_return_requires_reconfirmation(
+@pytest.mark.parametrize(('rates', 'total'), [
+    (['65.00'], '130.00'),
+    (['65.00', '35.00'], '70.00'),
+])
+def test_rate_change_requires_reconfirmation(
     api,
+    admin,
     client_token,
     booking_data,
     db,
+    rates,
+    total,
 ):
-    with Session(db) as s:
-        c = s.get(Car, 'car')
-        c.rate_version += 2
-        s.commit()
+    for rate in rates:
+        updated = api('PATCH', '/cars/car', {'dailyRate': rate}, admin)
+        assert updated.status_code == 200
     r = api('POST', '/bookings', booking_data, client_token)
     assert r.status_code == 409 and (
         r.json()['error']
     )['code'] == 'PRICE_CHANGED'
     with Session(db) as s:
         assert not list(s.scalars(select(Booking)))
-    token = r.json()['error']['details']['quote']['priceConfirmationToken']
-    assert api(
+    revised = r.json()['error']['details']['quote']
+    assert revised['dailyRate'] == rates[-1]
+    assert revised['totalPrice'] == total
+    assert revised['currency'] == 'EUR'
+    result = api(
         'POST',
         '/bookings',
-        {**booking_data, 'priceConfirmationToken': token},
+        {**booking_data, 'priceConfirmationToken': revised['priceConfirmationToken']},
         client_token,
-    ).status_code == 201
+    )
+    assert result.status_code == 201
+    assert result.json()['totalPrice'] == total
 
 
 def test_lost_availability_after_quote(api, client_token, booking_data, db):

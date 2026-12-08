@@ -12,31 +12,31 @@ export async function fleet(context) {
   const { items } = await api("/admin/cars");
   screen.innerHTML = `<div class="stack">
     <div class="section-heading">
-      <h1>Автопарк</h1>
-      ${actionLink("Додати авто", "/fleet/new", "")}
+      <h1>Fleet</h1>
+      ${actionLink("Add car", "/fleet/new", "")}
     </div>
     ${items.length ? `<div class="cards">${items.map((item, index) => `<article class="card">
       <h2>${escape(carName(item))}</h2>
-      <p>${money(item.dailyRate)} / доба · ${item.hidden ? "Приховано" : "У каталозі"}</p>
-      <p class="muted">Майбутні бронювання: ${escape(item.futureBookingsCount)}</p>
+      <p>${money(item.dailyRate)} / day · ${item.hidden ? "Hidden" : "Listed"}</p>
+      <p class="muted">Upcoming bookings: ${escape(item.futureBookingsCount)}</p>
       <div class="actions">
-        ${actionLink("Редагувати", `${fleetPath(item.id)}/edit`)}
-        ${actionLink("Службові періоди", `${fleetPath(item.id)}/service`)}
-        <button type="button" class="secondary" data-visibility="${index}">${item.hidden ? "Повернути в каталог" : "Приховати"}</button>
+        ${actionLink("Edit", `${fleetPath(item.id)}/edit`)}
+        ${actionLink("Service periods", `${fleetPath(item.id)}/service`)}
+        <button type="button" class="secondary" data-visibility="${index}">${item.hidden ? "Show in catalog" : "Hide"}</button>
       </div>
-    </article>`).join("")}</div>` : '<p class="card">Автопарк поки порожній.</p>'}
+    </article>`).join("")}</div>` : '<p class="card">The fleet is empty.</p>'}
   </div>`;
   screen.querySelectorAll("[data-visibility]").forEach((button) => {
     const item = items[button.dataset.visibility];
     button.onclick = async () => {
       if (!item.hidden && !await confirmAction(
-        "Приховати авто?", `${carName(item)} зникне з каталогу. Наявні бронювання збережуться.`, "Приховати",
+        "Hide this car?", `${carName(item)} will be hidden from the catalog. Existing bookings will be kept.`, "Hide",
       )) return;
       await context.run(async () => {
         const { warnings } = await api(carEndpoint(item.id), { method: "PATCH", body: { hidden: !item.hidden } });
         const warning = warnings.find(({ code }) => code === "FUTURE_BOOKINGS_EXIST");
-        const message = item.hidden ? "Авто повернуто в каталог." : "Авто приховано.";
-        context.go("/fleet", warning ? `${message} Збережено майбутні бронювання: ${warning.futureBookingsCount}.` : message);
+        const message = item.hidden ? "Car is visible in the catalog." : "Car hidden.";
+        context.go("/fleet", warning ? `${message} Upcoming bookings kept: ${warning.futureBookingsCount}.` : message);
       });
     };
   });
@@ -49,31 +49,31 @@ export async function editCar(context, id) {
     ? await Promise.all([api(path), api(`${path}/photos`)])
     : [null, { items: [] }];
   screen.innerHTML = `<div class="screen">
-    <a class="back" href="#/fleet">Автопарк</a>
+    <a class="back" href="#/fleet">Fleet</a>
     <section class="card">
-      <h1>${item ? "Редагувати авто" : "Додати авто"}</h1>
+      <h1>${item ? "Edit car" : "Add car"}</h1>
       ${item ? `<p>${escape(carName(item))}</p>` : ""}
       <form class="stack">
-        ${field("Тариф за добу, грн", "dailyRate", {
-          value: item?.dailyRate, attributes: 'required inputmode="decimal" placeholder="950,00"',
+        ${field("Daily rate (€)", "dailyRate", {
+          value: item?.dailyRate, attributes: 'required inputmode="decimal" placeholder="35.00"',
         })}
         <fieldset class="stack">
-          <legend>Характеристики</legend>
+          <legend>Characteristics</legend>
           <div class="stack" id="characteristics"></div>
-          <div class="actions"><button type="button" class="secondary" id="add-characteristic">Додати характеристику</button></div>
+          <div class="actions"><button type="button" class="secondary" id="add-characteristic">Add characteristic</button></div>
         </fieldset>
         <fieldset class="stack">
-          <legend>Фотографії</legend>
-          <label class="field" for="photo-files">Вибрати фото з комп’ютера</label>
+          <legend>Photos</legend>
+          <label class="field" for="photo-files">Choose photos</label>
           <input id="photo-files" type="file" accept="image/jpeg,image/png,image/webp,.jpeg,.jpg,.png,.webp"
             multiple aria-describedby="photo-help photo-status">
-          <p id="photo-help" class="muted">До 5 фото. JPEG, PNG або WebP, до 5 МБ на файл.</p>
+          <p id="photo-help" class="muted">Up to 5 photos. JPEG, PNG or WebP, up to 5 MB each.</p>
           <p id="photo-status" class="notice error" role="status"></p>
           <ul id="photo-previews" class="photo-grid"></ul>
         </fieldset>
         <div class="actions">
-          <button>Зберегти</button>
-          ${item ? '<button type="button" class="danger" id="delete-car">Видалити авто</button>' : ""}
+          <button>Save</button>
+          ${item ? '<button type="button" class="danger" id="delete-car">Delete car</button>' : ""}
         </div>
       </form>
     </section>
@@ -82,9 +82,9 @@ export async function editCar(context, id) {
   function addRow(name = "", value = "") {
     const row = document.createElement("div");
     row.className = "characteristic";
-    row.innerHTML = `${field("Назва", "characteristicName", { value: name, attributes: "required" })}
-      ${field("Значення", "characteristicValue", { value, attributes: "required" })}
-      <button type="button" class="secondary" aria-label="Вилучити характеристику${name ? ` ${escape(name)}` : ""}">Вилучити</button>`;
+    row.innerHTML = `${field("Name", "characteristicName", { value: name, attributes: "required" })}
+      ${field("Value", "characteristicValue", { value, attributes: "required" })}
+      <button type="button" class="secondary" aria-label="Remove characteristic${name ? ` ${escape(name)}` : ""}">Remove</button>`;
     row.querySelector("button").onclick = () => {
       row.remove();
       screen.querySelector("#add-characteristic").focus();
@@ -92,7 +92,7 @@ export async function editCar(context, id) {
     rows.append(row);
     return row;
   }
-  const entries = item ? Object.entries(item.characteristics) : [["Марка", ""], ["Модель", ""]];
+  const entries = item ? Object.entries(item.characteristics) : [["Brand", ""], ["Model", ""]];
   entries.forEach(([key, value]) => addRow(key, value));
   screen.querySelector("#add-characteristic").onclick = () => addRow().querySelector("input").focus();
   const form = screen.querySelector("form");
@@ -104,12 +104,12 @@ export async function editCar(context, id) {
       const names = data.getAll("characteristicName");
       const values = data.getAll("characteristicValue");
       if (!names.length || names.some((name) => !name.trim()) || values.some((value) => !value.trim())) {
-        throw new Error("Заповніть щонайменше одну характеристику авто.");
+        throw new Error("Enter at least one characteristic and fill in each name and value.");
       }
-      if (new Set(names).size !== names.length) throw new Error("Назви характеристик мають бути унікальними.");
+      if (new Set(names).size !== names.length) throw new Error("Characteristic names must be unique.");
       const rate = data.get("dailyRate").trim().replace(",", ".");
       if (!/^\d+(?:\.\d{1,2})?$/.test(rate) || !/[1-9]/.test(rate)) {
-        throw new Error("Вкажіть додатний тариф з точністю до двох знаків після коми.");
+        throw new Error("Enter a positive rate with up to two decimal places.");
       }
       const [whole, fraction = ""] = rate.split(".");
       const body = {
@@ -117,15 +117,15 @@ export async function editCar(context, id) {
         dailyRate: `${whole}.${fraction.padEnd(2, "0")}`,
       };
       await api(path, { method: item ? "PATCH" : "POST", body: withPhotos(body) });
-      context.go("/fleet", item ? "Зміни збережено." : "Авто додано.");
+      context.go("/fleet", item ? "Changes saved." : "Car added.");
     });
   };
   if (item) {
     screen.querySelector("#delete-car").onclick = async () => {
-      if (!await confirmAction("Видалити авто?", carName(item), "Видалити")) return;
+      if (!await confirmAction("Delete this car?", carName(item), "Delete")) return;
       await context.run(async () => {
         await api(path, { method: "DELETE" });
-        context.go("/fleet", "Авто видалено.");
+        context.go("/fleet", "Car deleted.");
       });
     };
   }
@@ -141,28 +141,28 @@ export async function servicePeriods(context, id) {
   ]);
   const now = nowInKyiv();
   screen.innerHTML = `<div class="screen stack">
-    <div><a class="back" href="#/fleet">Автопарк</a><h1>Службові періоди</h1><p class="space-top">${escape(carName(car))}</p></div>
+    <div><a class="back" href="#/fleet">Fleet</a><h1>Service periods</h1><p class="space-top">${escape(carName(car))}</p></div>
     <section class="card">
-      <h2>${editing ? "Редагувати службовий період" : "Додати службовий період"}</h2>
+      <h2>${editing ? "Edit service period" : "Add service period"}</h2>
       <form class="stack">
         <div class="fields">${periodFields(editing || undefined)}</div>
         ${kyivHint}
-        <label class="field">Причина<textarea name="reason" rows="3" required>${escape(editing?.reason)}</textarea></label>
+        <label class="field">Reason<textarea name="reason" rows="3" required>${escape(editing?.reason)}</textarea></label>
         <div class="actions">
-          <button>Зберегти</button>
-          ${editing ? actionLink("Скасувати редагування", path) : ""}
+          <button>Save</button>
+          ${editing ? actionLink("Cancel editing", path) : ""}
         </div>
       </form>
     </section>
     <section class="stack" aria-labelledby="period-list">
-      <h2 id="period-list">Збережені періоди</h2>
+      <h2 id="period-list">Saved periods</h2>
       ${items.length ? items.map((item, index) => `<article class="card">
         <h3>${periodText(item)}</h3><p>${escape(item.reason)}</p>
         ${item.startsAt > now ? `<div class="actions">
-          ${actionLink("Редагувати", path + parameters({ period: item.id }))}
-          <button type="button" class="danger" data-delete-period="${index}">Видалити</button>
-        </div>` : `<p class="muted">${item.endsAt <= now ? "Завершено" : "Триває"}</p>`}
-      </article>`).join("") : '<p class="card">Службових періодів поки немає.</p>'}
+          ${actionLink("Edit", path + parameters({ period: item.id }))}
+          <button type="button" class="danger" data-delete-period="${index}">Delete</button>
+        </div>` : `<p class="muted">${item.endsAt <= now ? "Completed" : "In progress"}</p>`}
+      </article>`).join("") : '<p class="card">No service periods yet.</p>'}
     </section>
   </div>`;
   onSubmit(context, screen.querySelector("form"), async (values) => {
@@ -170,15 +170,15 @@ export async function servicePeriods(context, id) {
     await api(editing ? `${apiPath}/${endpoint(editing.id)}` : apiPath, {
       method: editing ? "PATCH" : "POST", body,
     });
-    context.go(path, editing ? "Службовий період оновлено." : "Службовий період додано.");
+    context.go(path, editing ? "Service period updated." : "Service period added.");
   });
   screen.querySelectorAll("[data-delete-period]").forEach((button) => {
     const item = items[button.dataset.deletePeriod];
     button.onclick = async () => {
-      if (!await confirmAction("Видалити службовий період?", periodText(item), "Видалити")) return;
+      if (!await confirmAction("Delete this service period?", periodText(item), "Delete")) return;
       await context.run(async () => {
         await api(`${apiPath}/${endpoint(item.id)}`, { method: "DELETE" });
-        context.go(path, "Службовий період видалено.");
+        context.go(path, "Service period deleted.");
       });
     };
   });

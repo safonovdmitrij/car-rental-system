@@ -29,6 +29,12 @@ class Car(Base):
     hidden: Mapped[bool] = mapped_column(Boolean, default=False)
     rate_version: Mapped[int] = mapped_column(Integer, default=0)
 
+    def change_daily_rate(self, daily_rate: str) -> None:
+        """Change the tariff and invalidate outstanding quotes for this car."""
+        if self.daily_rate != daily_rate:
+            self.daily_rate = daily_rate
+            self.rate_version += 1
+
 
 class CarPhoto(Base):
     """Link an image stored on disk to a car."""

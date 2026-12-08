@@ -14,7 +14,7 @@ def quote_data(db):
             Car(
                 id='car',
                 characteristics={'model': 'Sport'},
-                daily_rate='1500.00',
+                daily_rate='35.00',
                 hidden=False,
             )
         )
@@ -29,10 +29,12 @@ def quote_data(db):
 def test_quote_prices_and_does_not_reserve(api, client_token, quote_data, db):
     r = api('POST', '/booking-quotes', quote_data, client_token)
     assert r.status_code == 200
-    assert r.json()['billableDays'] == 2 and (
-        r.json()
-    )['totalPrice'] == '3000.00'
-    assert r.json()['priceConfirmationToken']
+    quote = r.json()
+    assert quote['billableDays'] == 2
+    assert quote['dailyRate'] == '35.00'
+    assert quote['totalPrice'] == '70.00'
+    assert quote['currency'] == 'EUR'
+    assert quote['priceConfirmationToken']
     with Session(db) as s:
         assert not list(s.query(Occupation))
     assert api(

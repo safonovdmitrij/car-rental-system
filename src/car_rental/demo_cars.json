@@ -2,51 +2,51 @@
   {
     "id": "013cff76206e479bb9df2a3fd872fe06",
     "characteristics": {
-      "Марка": "BMW",
-      "Модель": "M3",
-      "Рік випуску": "2021",
-      "Потужність": "480 к.с."
+      "Brand": "BMW",
+      "Model": "M3",
+      "Model year": "2021",
+      "Power": "480 hp"
     },
-    "daily_rate": "2700.00"
+    "daily_rate": "65.00"
   },
   {
     "id": "43a0c5e25692456383376b3508e1fed0",
     "characteristics": {
-      "Марка": "Skoda",
-      "Модель": "Octavia RS",
-      "Рік випуску": "2006",
-      "Потужність": "200 к.с. "
+      "Brand": "Skoda",
+      "Model": "Octavia RS",
+      "Model year": "2006",
+      "Power": "200 hp"
     },
-    "daily_rate": "1200.00"
+    "daily_rate": "35.00"
   },
   {
     "id": "4c517bd836f2478aba6bfae707721a5f",
     "characteristics": {
-      "Марка": "Nissan",
-      "Модель": "GTR R35 Nismo",
-      "Рік випуску": "2017",
-      "Потужність": "600 к.с."
+      "Brand": "Nissan",
+      "Model": "GTR R35 Nismo",
+      "Model year": "2017",
+      "Power": "600 hp"
     },
-    "daily_rate": "4000.00"
+    "daily_rate": "95.00"
   },
   {
     "id": "7ecc9bcf9fc346debeceaaefa5b5af71",
     "characteristics": {
-      "Марка": "Porsche",
-      "Модель": "Panamera GTS",
-      "Рік випуску": "2026",
-      "Потужність": "493"
+      "Brand": "Porsche",
+      "Model": "Panamera GTS",
+      "Model year": "2026",
+      "Power": "493"
     },
-    "daily_rate": "3200.00"
+    "daily_rate": "80.00"
   },
   {
     "id": "a200b396b2d74c7c86392237284bfce8",
     "characteristics": {
-      "Марка": "Porsche",
-      "Модель": "Cayman GT4",
-      "Рік випуску": "2017",
-      "Потужність": "414"
+      "Brand": "Porsche",
+      "Model": "Cayman GT4",
+      "Model year": "2017",
+      "Power": "414"
     },
-    "daily_rate": "3500.00"
+    "daily_rate": "85.00"
   }
 ]

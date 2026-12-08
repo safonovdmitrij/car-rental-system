@@ -139,7 +139,7 @@ Invoke-PositiveMock -Method GET -Path '/cars?startsAt=2026-11-12T09&endsAt=2026-
 | Передумови SRS | К; неприховане car-example існує. |
 | Роль / mock-заголовок | Клієнт; Authorization: Bearer mock-client |
 | Запит | `GET /api/v1/cars/car-example`. Без тіла. |
-| Очікування SRS | 200; PublicCar: id, characteristics, dailyRate="1500.00", currency=UAH; без адміністративних полів. |
+| Очікування SRS | 200; PublicCar: id, characteristics, dailyRate="1500.00", currency=EUR; без адміністративних полів. |
 | Статичне відтворення | Response example: `PublicCar`; `Prefer: code=200, example=PublicCar`. Не підтверджує виконання бізнес-передумов. |
 
 ```powershell
@@ -319,7 +319,7 @@ Invoke-PositiveMock -Method PUT -Path '/profile/password' -Status 204 -Role clie
 | Передумови SRS | К; картина доступності та тариф 1500.00 підготовлені; період у майбутньому, 2 календарні доби, у межах 90 днів. |
 | Роль / mock-заголовок | Клієнт; Authorization: Bearer mock-client |
 | Запит | `POST /api/v1/booking-quotes`. `{"carId":"car-example","startsAt":"2026-11-12T09","endsAt":"2026-11-14T09"}`; request example: `QuoteRequest`. |
-| Очікування SRS | 200; Quote, billableDays=2, totalPrice="3000.00", UAH і непорожній priceConfirmationToken; система не резервує авто. |
+| Очікування SRS | 200; Quote, billableDays=2, totalPrice="3000.00", EUR і непорожній priceConfirmationToken; система не резервує авто. |
 | Статичне відтворення | Response example: `Quote`; `Prefer: code=200, example=Quote`. Не підтверджує виконання бізнес-передумов. |
 
 ```powershell
@@ -549,7 +549,7 @@ Invoke-PositiveMock -Method GET -Path '/admin/cars' -Status 200 -Role administra
 | Передумови SRS | А; допустимі характеристики й dailyRate>0; новий car-example у цій фікстурі не має бронювань. |
 | Роль / mock-заголовок | Адміністратор; Authorization: Bearer mock-administrator |
 | Запит | `POST /api/v1/cars`. `{"characteristics":{"Марка":"Porsche","Модель":"911"},"dailyRate":"1500.00"}`; request example: `CarCreateRequest`. |
-| Очікування SRS | 201; AdminCar, hidden=false типово, futureBookingsCount=0, тариф 1500.00 UAH. Система створює авто та Location; mock не створює запису. |
+| Очікування SRS | 201; AdminCar, hidden=false типово, futureBookingsCount=0, тариф 1500.00 EUR. Система створює авто та Location; mock не створює запису. |
 | Статичне відтворення | Response example: `CreatedCar`; `Prefer: code=201, example=CreatedCar`. Не підтверджує виконання бізнес-передумов. |
 
 ```powershell
@@ -762,7 +762,7 @@ Invoke-PositiveMock -Method GET -Path '/profile' -Status 200 -Role client -Examp
 | Передумови SRS | К; авто доступне, тариф 1500.00. Контрольований зараз 2026-03-27T12; початок 2026-03-28T03. Обчислена B(1) переноситься з 03 на 04, введене завершення 04 однозначне. |
 | Роль / mock-заголовок | Клієнт; Authorization: Bearer mock-client |
 | Запит | `POST /api/v1/booking-quotes`. `{"carId":"car-example","startsAt":"2026-03-28T03","endsAt":"2026-03-29T04"}`; request example: `QuoteCalendarGapRequest`. |
-| Очікування SRS | 200; Quote, billableDays=1, totalPrice="1500.00", UAH і непорожній токен ціни. Це очікуване календарне обчислення SRS; mock повертає готовий приклад. |
+| Очікування SRS | 200; Quote, billableDays=1, totalPrice="1500.00", EUR і непорожній токен ціни. Це очікуване календарне обчислення SRS; mock повертає готовий приклад. |
 | Статичне відтворення | Response example: `QuoteCalendarGap`; `Prefer: code=200, example=QuoteCalendarGap`. Не доводить сесійних або календарних правил. |
 
 ```powershell
@@ -778,7 +778,7 @@ Invoke-PositiveMock -Method POST -Path '/booking-quotes' -Status 200 -Role clien
 | Передумови SRS | К; авто доступне, тариф 1500.00. Зараз 2026-03-27T12; B(1) зсунута до 04, але B(2) обчислена заново від початку й дорівнює 2026-03-30T03. |
 | Роль / mock-заголовок | Клієнт; Authorization: Bearer mock-client |
 | Запит | `POST /api/v1/booking-quotes`. `{"carId":"car-example","startsAt":"2026-03-28T03","endsAt":"2026-03-30T03"}`; request example: `QuoteCalendarNoDriftRequest`. |
-| Очікування SRS | 200; Quote, billableDays=2, totalPrice="3000.00", UAH і непорожній токен ціни. Це очікуване календарне обчислення SRS; mock повертає готовий приклад. |
+| Очікування SRS | 200; Quote, billableDays=2, totalPrice="3000.00", EUR і непорожній токен ціни. Це очікуване календарне обчислення SRS; mock повертає готовий приклад. |
 | Статичне відтворення | Response example: `QuoteCalendarNoDrift`; `Prefer: code=200, example=QuoteCalendarNoDrift`. Не доводить сесійних або календарних правил. |
 
 ```powershell
@@ -794,7 +794,7 @@ Invoke-PositiveMock -Method POST -Path '/booking-quotes' -Status 200 -Role clien
 | Передумови SRS | К; авто доступне, тариф 1500.00. Зараз 2026-10-23T12; B(1) — пізніше 2026-10-25T03+02:00. Введене завершення 04 однозначне й має додатковий залишок, тому 2 доби. |
 | Роль / mock-заголовок | Клієнт; Authorization: Bearer mock-client |
 | Запит | `POST /api/v1/booking-quotes`. `{"carId":"car-example","startsAt":"2026-10-24T03","endsAt":"2026-10-25T04"}`; request example: `QuoteCalendarFoldRequest`. |
-| Очікування SRS | 200; Quote, billableDays=2, totalPrice="3000.00", UAH і непорожній токен ціни. Це очікуване календарне обчислення SRS; mock повертає готовий приклад. |
+| Очікування SRS | 200; Quote, billableDays=2, totalPrice="3000.00", EUR і непорожній токен ціни. Це очікуване календарне обчислення SRS; mock повертає готовий приклад. |
 | Статичне відтворення | Response example: `QuoteCalendarFold`; `Prefer: code=200, example=QuoteCalendarFold`. Не доводить сесійних або календарних правил. |
 
 ```powershell
@@ -810,7 +810,7 @@ Invoke-PositiveMock -Method POST -Path '/booking-quotes' -Status 200 -Role clien
 | Передумови SRS | К; авто доступне, тариф 1500.00. Зараз 2026-02-26T12; B(30) від 2026-02-27T03 потрапляє в неіснуючу годину й переноситься до 2026-03-29T04; рівність максимуму дозволена. |
 | Роль / mock-заголовок | Клієнт; Authorization: Bearer mock-client |
 | Запит | `POST /api/v1/booking-quotes`. `{"carId":"car-example","startsAt":"2026-02-27T03","endsAt":"2026-03-29T04"}`; request example: `QuoteCalendarMaximumRequest`. |
-| Очікування SRS | 200; Quote, billableDays=30, totalPrice="45000.00", UAH і непорожній токен ціни. Це очікуване календарне обчислення SRS; mock повертає готовий приклад. |
+| Очікування SRS | 200; Quote, billableDays=30, totalPrice="45000.00", EUR і непорожній токен ціни. Це очікуване календарне обчислення SRS; mock повертає готовий приклад. |
 | Статичне відтворення | Response example: `QuoteCalendarMaximum`; `Prefer: code=200, example=QuoteCalendarMaximum`. Не доводить сесійних або календарних правил. |
 
 ```powershell
@@ -826,7 +826,7 @@ Invoke-PositiveMock -Method POST -Path '/booking-quotes' -Status 200 -Role clien
 | Передумови SRS | К; авто доступне, тариф 1500.00. Зараз рівно 2025-12-29T03+02:00; B(90)=2026-03-29T04+03:00. Початок рівно на горизонті, кінцеві введені межі однозначні. |
 | Роль / mock-заголовок | Клієнт; Authorization: Bearer mock-client |
 | Запит | `POST /api/v1/booking-quotes`. `{"carId":"car-example","startsAt":"2026-03-29T04","endsAt":"2026-03-30T04"}`; request example: `QuoteCalendarHorizonRequest`. |
-| Очікування SRS | 200; Quote, billableDays=1, totalPrice="1500.00", UAH і непорожній токен ціни. Це очікуване календарне обчислення SRS; mock повертає готовий приклад. |
+| Очікування SRS | 200; Quote, billableDays=1, totalPrice="1500.00", EUR і непорожній токен ціни. Це очікуване календарне обчислення SRS; mock повертає готовий приклад. |
 | Статичне відтворення | Response example: `QuoteCalendarHorizon`; `Prefer: code=200, example=QuoteCalendarHorizon`. Не доводить сесійних або календарних правил. |
 
 ```powershell

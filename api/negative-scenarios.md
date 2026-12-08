@@ -830,7 +830,7 @@ Invoke-NegativeMock -Method POST -Path '/bookings' -Status 409 -Role client -Exa
 | Роль і незалежні передумови | Клієнт. К має раніше виданий токен ціни 1500.00 × 2; до поточного запиту тариф змінено на 1800.00. Авто доступне, період допустимий. Усе підготовлено фікстурою. |
 | Негативний запит до майбутньої системи | `POST /api/v1/bookings`. JSON: `{"carId":"car-example","startsAt":"2026-11-12T09","endsAt":"2026-11-14T09","priceConfirmationToken":"price-confirmation-example"}`. |
 | Очікуваний статус / code / заголовки | 409; error.code=`PRICE_CHANGED`; Content-Type: application/json |
-| Перевірки системи | details.quote за схемою Quote: dailyRate="1800.00", billableDays=2, totalPrice="3600.00", новий priceConfirmationToken; carId/період ті самі, UAH. Бронювання ще не створено, потрібне окреме повторне підтвердження; accessToken відсутній. Спільні перевірки ErrorResponse і приватності — у вступі. |
+| Перевірки системи | details.quote за схемою Quote: dailyRate="1800.00", billableDays=2, totalPrice="3600.00", новий priceConfirmationToken; carId/період ті самі, EUR. Бронювання ще не створено, потрібне окреме повторне підтвердження; accessToken відсутній. Спільні перевірки ErrorResponse і приватності — у вступі. |
 | Статичне відтворення Prism | Валідний носій: `POST /api/v1/bookings`; role=client; request example=`BookingCreateRequest`. `Prefer: code=409, example=PRICE_CHANGED`. Це лише показ прикладу, не виконання негативного запиту. |
 
 ```powershell

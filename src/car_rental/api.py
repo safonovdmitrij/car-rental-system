@@ -36,7 +36,7 @@ from car_rental.storage import (
 )
 from car_rental.catalog_api import public_car_view, is_car_available
 from car_rental.calendar import validate_rental, KYIV
-from car_rental.pricing import billable_days, total_price
+from car_rental.pricing import CURRENCY, billable_days, total_price
 from car_rental.booking_rules import (
     booking_status,
     validate_service_period_dates,
@@ -184,7 +184,7 @@ def booking_view(s, booking, viewer, now):
         'dailyRate': booking.daily_rate,
         'billableDays': booking.days,
         'totalPrice': booking.total,
-        'currency': 'UAH',
+        'currency': CURRENCY,
         'clientCancellationDeadline': cancellation_deadline(
             booking.starts_at
         ).isoformat(),
@@ -270,7 +270,7 @@ def create_app(engine, now=None, event_stream=None):
             'dailyRate': car.daily_rate,
             'billableDays': days,
             'totalPrice': total,
-            'currency': 'UAH',
+            'currency': CURRENCY,
             'priceConfirmationToken': token,
         }
 
@@ -673,9 +673,8 @@ def create_app(engine, now=None, event_stream=None):
                     invalid('request')
             if 'characteristics' in data:
                 car.characteristics = data['characteristics']
-            if 'dailyRate' in data and data['dailyRate'] != car.daily_rate:
-                car.daily_rate = data['dailyRate']
-                car.rate_version += 1
+            if 'dailyRate' in data:
+                car.change_daily_rate(data['dailyRate'])
             if 'hidden' in data:
                 car.hidden = data['hidden']
             if changes is None:

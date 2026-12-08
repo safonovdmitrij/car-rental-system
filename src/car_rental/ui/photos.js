@@ -1,6 +1,6 @@
 import { escape, readSession } from "./common.js";
 
-const placeholder = '<div class="photo-frame photo-placeholder">Фото відсутнє</div>';
+const placeholder = '<div class="photo-frame photo-placeholder">No photo available</div>';
 
 export function photoImage(url, alt, hidden = false) {
   if (!url) return placeholder;
@@ -50,14 +50,14 @@ export function photoEditor(context, photos, hidden) {
 
   function render() {
     list.innerHTML = entries.map((entry, index) => {
-      const label = `Фото ${index + 1}`;
+      const label = `Photo ${index + 1}`;
       return `<li class="photo-preview">
         ${photoImage(entry.url, entry.file?.name || label, hidden && !entry.file)}
         <label class="photo-choice">
-          <input type="radio" name="primaryPhoto" aria-label="Головне фото: ${label}" ${entry === primary ? "checked" : ""}>
-          Головне фото
+          <input type="radio" name="primaryPhoto" aria-label="Primary photo: ${label}" ${entry === primary ? "checked" : ""}>
+          Primary photo
         </label>
-        <button type="button" class="secondary" aria-label="Видалити ${label.toLowerCase()}">Видалити</button>
+        <button type="button" class="secondary" aria-label="Remove ${label.toLowerCase()}">Remove</button>
       </li>`;
     }).join("");
     loadPhotos(list, context.signal);
@@ -80,11 +80,11 @@ export function photoEditor(context, photos, hidden) {
     input.value = "";
     hint.textContent = "";
     if (files.length + entries.length > 5) {
-      hint.textContent = "До одного авто можна додати до 5 фото.";
+      hint.textContent = "You can add up to 5 photos per car.";
       return;
     }
     if (files.some((file) => file.size > 5 * 1024 * 1024)) {
-      hint.textContent = "Кожне фото має бути розміром до 5 МБ.";
+      hint.textContent = "Each photo must be 5 MB or smaller.";
       return;
     }
     entries.push(...files.map((file) => ({ file, url: URL.createObjectURL(file) })));

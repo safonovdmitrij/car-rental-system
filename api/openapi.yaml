@@ -75,8 +75,8 @@ paths:
         приховане авто, підтверджені/активні бронювання й службові періоди блокують; суміжність дозволена, скасовані
         бронювання не блокують. Читання/розрахунок не резервують авто. Публічна вимога входу відсутня; за наданою
         чинною Bearer-сесією А отримує адміністративну проєкцію. За погодженим ADD-002 необов’язковий brand
-        звужує каталог за повним збігом значення characteristics["Марка"] після обрізання крайніх пробілів
-        та Unicode casefold. Ключ Марка точний; авто без цього ключа не збігаються. brand працює окремо або
+        звужує каталог за повним збігом значення characteristics["Brand"] після обрізання крайніх пробілів
+        та Unicode casefold. Ключ Brand точний; авто без цього ключа не збігаються. brand працює окремо або
         разом із повною парою startsAt/endsAt, не змінюючи правил видимості та доступності.
       security:
       - {}
@@ -599,7 +599,7 @@ paths:
       tags:
       - Бронювання
       summary: 'Показ суми до підтвердження: валідність і доступність періоду, календарні оплачувані доби й тариф
-        у гривнях'
+        у євро'
       description: >-
         Лише К; права перевіряє сервер. Сервер перевіряє існування календарної дати, однозначність часу Europe/Kyiv
         і endsAt > startsAt; шаблону LocalHour недостатньо. Початок строго в майбутньому, не пізніше зараз + 90
@@ -610,7 +610,7 @@ paths:
         години як і раніше відхиляються з 422, правило дедлайну скасування збережено. Доступність на весь напіввідкритий
         період [startsAt, endsAt): приховане авто, підтверджені/активні бронювання й службові періоди блокують;
         суміжність дозволена, скасовані бронювання не блокують. Читання/розрахунок не резервують авто. Сервер обчислює
-        billableDays і totalPrice = dailyRate × billableDays точно у гривнях, показує ціну та токен до підтвердження;
+        billableDays і totalPrice = dailyRate × billableDays точно у євро, показує ціну та токен до підтвердження;
         без резервування. Сесія чинна рівно 86 400 секунд від входу, без автоматичного продовження. Від точної межі
         або після успішної зміни пароля старий токен дає 401 AUTHENTICATION_REQUIRED з WWW-Authenticate: Bearer.
         Після невдалої зміни пароля чинна сесія залишається прийнятною до первинної межі.
@@ -1279,8 +1279,8 @@ components:
       in: query
       required: false
       description: >-
-        Погоджене ADD-002 для OP-01. Повний збіг з car.characteristics["Марка"] після обрізання крайніх
-        Unicode-пробілів та Unicode casefold обох значень. Ключ Марка точний, без альтернативних назв.
+        Погоджене ADD-002 для OP-01. Повний збіг з car.characteristics["Brand"] після обрізання крайніх
+        Unicode-пробілів та Unicode casefold обох значень. Ключ Brand точний, без альтернативних назв.
         Без ключа авто не збігається. Порожнє, лише пробільне або повторене brand дає 422
         VALIDATION_ERROR з полем brand. Пара startsAt/endsAt залишається необов’язковою, але нероздільною.
       schema:
@@ -1428,7 +1428,7 @@ components:
       - '1500.00'
     Currency:
       type: string
-      const: UAH
+      const: EUR
     BillableDays:
       type: integer
       minimum: 1
@@ -1678,7 +1678,7 @@ components:
           type: string
           pattern: '.*\S.*'
           description: >-
-            Необов’язковий фільтр за точним ключем characteristics["Марка"]; значення порівнюються
+            Необов’язковий фільтр за точним ключем characteristics["Brand"]; значення порівнюються
             після обрізання крайніх пробілів та Unicode casefold. Повторений query-параметр відхиляє сервер.
         startsAt:
           $ref: '#/components/schemas/LocalHour'
@@ -3025,19 +3025,19 @@ components:
       value:
         id: car-example
         characteristics:
-          Марка: Porsche
-          Модель: '911'
+          Brand: Porsche
+          Model: '911'
         dailyRate: '1500.00'
-        currency: UAH
+        currency: EUR
     AdminCar:
       summary: Демонстраційні дані; не визначають додаткових правил
       value:
         id: car-example
         characteristics:
-          Марка: Porsche
-          Модель: '911'
+          Brand: Porsche
+          Model: '911'
         dailyRate: '1500.00'
-        currency: UAH
+        currency: EUR
         hidden: false
         futureBookingsCount: 1
     Quote:
@@ -3050,7 +3050,7 @@ components:
         dailyRate: '1500.00'
         billableDays: 2
         totalPrice: '3000.00'
-        currency: UAH
+        currency: EUR
         priceConfirmationToken: price-confirmation-example
     ClientBooking:
       summary: Демонстраційні дані; не визначають додаткових правил
@@ -3059,8 +3059,8 @@ components:
         car:
           id: car-example
           characteristics:
-            Марка: Porsche
-            Модель: '911'
+            Brand: Porsche
+            Model: '911'
         startsAt: 2026-11-12T09
         endsAt: 2026-11-14T09
         timezone: Europe/Kyiv
@@ -3068,7 +3068,7 @@ components:
         dailyRate: '1500.00'
         billableDays: 2
         totalPrice: '3000.00'
-        currency: UAH
+        currency: EUR
         clientCancellationDeadline: '2026-11-11T09:00:00+02:00'
         cancellation: null
     AdminBooking:
@@ -3078,8 +3078,8 @@ components:
         car:
           id: car-example
           characteristics:
-            Марка: Porsche
-            Модель: '911'
+            Brand: Porsche
+            Model: '911'
         startsAt: 2026-11-12T09
         endsAt: 2026-11-14T09
         timezone: Europe/Kyiv
@@ -3087,7 +3087,7 @@ components:
         dailyRate: '1500.00'
         billableDays: 2
         totalPrice: '3000.00'
-        currency: UAH
+        currency: EUR
         clientCancellationDeadline: '2026-11-11T09:00:00+02:00'
         cancellation: null
         client:
@@ -3125,8 +3125,8 @@ components:
         car:
           id: car-example
           characteristics:
-            Марка: Porsche
-            Модель: '911'
+            Brand: Porsche
+            Model: '911'
         startsAt: 2026-11-12T09
         endsAt: 2026-11-14T09
         timezone: Europe/Kyiv
@@ -3134,7 +3134,7 @@ components:
         dailyRate: '1500.00'
         billableDays: 2
         totalPrice: '3000.00'
-        currency: UAH
+        currency: EUR
         clientCancellationDeadline: '2026-11-11T09:00:00+02:00'
         cancellation:
           cancelledAt: '2026-11-11T12:00:00+02:00'
@@ -3147,8 +3147,8 @@ components:
         car:
           id: car-example
           characteristics:
-            Марка: Porsche
-            Модель: '911'
+            Brand: Porsche
+            Model: '911'
         startsAt: 2026-11-12T09
         endsAt: 2026-11-14T09
         timezone: Europe/Kyiv
@@ -3156,7 +3156,7 @@ components:
         dailyRate: '1500.00'
         billableDays: 2
         totalPrice: '3000.00'
-        currency: UAH
+        currency: EUR
         clientCancellationDeadline: '2026-11-11T09:00:00+02:00'
         cancellation:
           cancelledAt: '2026-11-11T12:00:00+02:00'
@@ -3175,20 +3175,20 @@ components:
         items:
         - id: car-example
           characteristics:
-            Марка: Porsche
-            Модель: '911'
+            Brand: Porsche
+            Model: '911'
           dailyRate: '1500.00'
-          currency: UAH
+          currency: EUR
     AdminCarList:
       summary: Приклад списку; items також може бути порожнім
       value:
         items:
         - id: car-example
           characteristics:
-            Марка: Porsche
-            Модель: '911'
+            Brand: Porsche
+            Model: '911'
           dailyRate: '1500.00'
-          currency: UAH
+          currency: EUR
           hidden: false
           futureBookingsCount: 1
     ClientBookingList:
@@ -3199,8 +3199,8 @@ components:
           car:
             id: car-example
             characteristics:
-              Марка: Porsche
-              Модель: '911'
+              Brand: Porsche
+              Model: '911'
           startsAt: 2026-11-12T09
           endsAt: 2026-11-14T09
           timezone: Europe/Kyiv
@@ -3208,7 +3208,7 @@ components:
           dailyRate: '1500.00'
           billableDays: 2
           totalPrice: '3000.00'
-          currency: UAH
+          currency: EUR
           clientCancellationDeadline: '2026-11-11T09:00:00+02:00'
           cancellation: null
     AdminBookingList:
@@ -3219,8 +3219,8 @@ components:
           car:
             id: car-example
             characteristics:
-              Марка: Porsche
-              Модель: '911'
+              Brand: Porsche
+              Model: '911'
           startsAt: 2026-11-12T09
           endsAt: 2026-11-14T09
           timezone: Europe/Kyiv
@@ -3228,7 +3228,7 @@ components:
           dailyRate: '1500.00'
           billableDays: 2
           totalPrice: '3000.00'
-          currency: UAH
+          currency: EUR
           clientCancellationDeadline: '2026-11-11T09:00:00+02:00'
           cancellation: null
           client:
@@ -3289,18 +3289,18 @@ components:
       summary: Нове авто; hidden типово false
       value:
         characteristics:
-          Марка: Porsche
-          Модель: '911'
+          Brand: Porsche
+          Model: '911'
         dailyRate: '1500.00'
     CreatedCar:
       summary: Щойно створене авто ще не має бронювань
       value:
         id: car-example
         characteristics:
-          Марка: Porsche
-          Модель: '911'
+          Brand: Porsche
+          Model: '911'
         dailyRate: '1500.00'
-        currency: UAH
+        currency: EUR
         hidden: false
         futureBookingsCount: 0
     CarPatch:
@@ -3313,10 +3313,10 @@ components:
         car:
           id: car-example
           characteristics:
-            Марка: Porsche
-            Модель: '911'
+            Brand: Porsche
+            Model: '911'
           dailyRate: '1500.00'
-          currency: UAH
+          currency: EUR
           hidden: true
           futureBookingsCount: 1
         warnings:
@@ -3483,7 +3483,7 @@ components:
               dailyRate: '1800.00'
               billableDays: 2
               totalPrice: '3600.00'
-              currency: UAH
+              currency: EUR
               priceConfirmationToken: updated-price-confirmation-example
     LoginAdminRequest:
       summary: Публічний вхід адміністратора; демонстраційні дані
@@ -3503,10 +3503,10 @@ components:
       value:
         id: car-example
         characteristics:
-          Марка: Porsche
-          Модель: '911'
+          Brand: Porsche
+          Model: '911'
         dailyRate: '1500.00'
-        currency: UAH
+        currency: EUR
         hidden: true
         futureBookingsCount: 1
     AdminCarListWithHidden:
@@ -3515,18 +3515,18 @@ components:
         items:
         - id: car-example
           characteristics:
-            Марка: Porsche
-            Модель: '911'
+            Brand: Porsche
+            Model: '911'
           dailyRate: '1500.00'
-          currency: UAH
+          currency: EUR
           hidden: true
           futureBookingsCount: 1
     CarDetailsPatch:
       summary: Повна заміна характеристик і зміна поточного тарифу
       value:
         characteristics:
-          Марка: Porsche
-          Модель: 911 Carrera
+          Brand: Porsche
+          Model: 911 Carrera
         dailyRate: '1800.00'
     CarDetailsUpdated:
       summary: Результат редагування без приховування
@@ -3534,10 +3534,10 @@ components:
         car:
           id: car-example
           characteristics:
-            Марка: Porsche
-            Модель: 911 Carrera
+            Brand: Porsche
+            Model: 911 Carrera
           dailyRate: '1800.00'
-          currency: UAH
+          currency: EUR
           hidden: false
           futureBookingsCount: 1
         warnings: []
@@ -3551,10 +3551,10 @@ components:
         car:
           id: car-example
           characteristics:
-            Марка: Porsche
-            Модель: '911'
+            Brand: Porsche
+            Model: '911'
           dailyRate: '1500.00'
-          currency: UAH
+          currency: EUR
           hidden: false
           futureBookingsCount: 1
         warnings: []
@@ -3571,8 +3571,8 @@ components:
         car:
           id: car-example
           characteristics:
-            Марка: Porsche
-            Модель: '911'
+            Brand: Porsche
+            Model: '911'
         startsAt: 2026-11-12T09
         endsAt: 2026-11-14T09
         timezone: Europe/Kyiv
@@ -3580,7 +3580,7 @@ components:
         dailyRate: '1500.00'
         billableDays: 2
         totalPrice: '3000.00'
-        currency: UAH
+        currency: EUR
         clientCancellationDeadline: '2026-11-11T09:00:00+02:00'
         cancellation: null
     ClientBookingCompleted:
@@ -3590,8 +3590,8 @@ components:
         car:
           id: car-example
           characteristics:
-            Марка: Porsche
-            Модель: '911'
+            Brand: Porsche
+            Model: '911'
         startsAt: 2026-11-12T09
         endsAt: 2026-11-14T09
         timezone: Europe/Kyiv
@@ -3599,7 +3599,7 @@ components:
         dailyRate: '1500.00'
         billableDays: 2
         totalPrice: '3000.00'
-        currency: UAH
+        currency: EUR
         clientCancellationDeadline: '2026-11-11T09:00:00+02:00'
         cancellation: null
     ServicePeriodUpdated:
@@ -3652,7 +3652,7 @@ components:
         dailyRate: '1500.00'
         billableDays: 1
         totalPrice: '1500.00'
-        currency: UAH
+        currency: EUR
         priceConfirmationToken: price-calendargap-example
     QuoteCalendarNoDriftRequest:
       summary: Незалежна календарна фікстура ADD-001, не обчислення mock
@@ -3670,7 +3670,7 @@ components:
         dailyRate: '1500.00'
         billableDays: 2
         totalPrice: '3000.00'
-        currency: UAH
+        currency: EUR
         priceConfirmationToken: price-calendarnodrift-example
     QuoteCalendarFoldRequest:
       summary: Незалежна календарна фікстура ADD-001, не обчислення mock
@@ -3688,7 +3688,7 @@ components:
         dailyRate: '1500.00'
         billableDays: 2
         totalPrice: '3000.00'
-        currency: UAH
+        currency: EUR
         priceConfirmationToken: price-calendarfold-example
     QuoteCalendarMaximumRequest:
       summary: Незалежна календарна фікстура ADD-001, не обчислення mock
@@ -3706,7 +3706,7 @@ components:
         dailyRate: '1500.00'
         billableDays: 30
         totalPrice: '45000.00'
-        currency: UAH
+        currency: EUR
         priceConfirmationToken: price-calendarmaximum-example
     QuoteCalendarHorizonRequest:
       summary: Незалежна календарна фікстура ADD-001, не обчислення mock
@@ -3724,7 +3724,7 @@ components:
         dailyRate: '1500.00'
         billableDays: 1
         totalPrice: '1500.00'
-        currency: UAH
+        currency: EUR
         priceConfirmationToken: price-calendarhorizon-example
 x-unresolved-questions: []
 x-resolved-questions:

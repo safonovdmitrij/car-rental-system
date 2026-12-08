@@ -7,6 +7,9 @@ import re
 from car_rental.calendar import calendar_boundary
 
 
+CURRENCY = "EUR"
+
+
 def billable_days(start: datetime, end: datetime) -> int:
     """Count the calendar days charged for an ordered rental interval.
 

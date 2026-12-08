@@ -22,67 +22,67 @@ def brand_cars(db):
             [
                 Car(
                     id="p-visible",
-                    characteristics={"Марка": " Porsche ", "Модель": "911"},
+                    characteristics={"Brand": " Porsche ", "Model": "911"},
                     daily_rate="100.00",
                     hidden=False,
                 ),
                 Car(
                     id="p-booked",
-                    characteristics={"Марка": "Porsche"},
+                    characteristics={"Brand": "Porsche"},
                     daily_rate="100.00",
                     hidden=False,
                 ),
                 Car(
                     id="p-service",
-                    characteristics={"Марка": "Porsche"},
+                    characteristics={"Brand": "Porsche"},
                     daily_rate="100.00",
                     hidden=False,
                 ),
                 Car(
                     id="p-adjacent",
-                    characteristics={"Марка": "Porsche"},
+                    characteristics={"Brand": "Porsche"},
                     daily_rate="100.00",
                     hidden=False,
                 ),
                 Car(
                     id="p-cancelled",
-                    characteristics={"Марка": "Porsche"},
+                    characteristics={"Brand": "Porsche"},
                     daily_rate="100.00",
                     hidden=False,
                 ),
                 Car(
                     id="p-hidden",
-                    characteristics={"Марка": "Porsche"},
+                    characteristics={"Brand": "Porsche"},
                     daily_rate="100.00",
                     hidden=True,
                 ),
                 Car(
                     id="other",
-                    characteristics={"Марка": "BMW"},
+                    characteristics={"Brand": "BMW"},
                     daily_rate="100.00",
                     hidden=False,
                 ),
                 Car(
                     id="no-brand",
-                    characteristics={"Модель": "911"},
+                    characteristics={"Model": "911"},
                     daily_rate="100.00",
                     hidden=False,
                 ),
                 Car(
                     id="lowercase-key",
-                    characteristics={"марка": "Porsche"},
+                    characteristics={"brand": "Porsche"},
                     daily_rate="100.00",
                     hidden=False,
                 ),
                 Car(
                     id="hidden-only",
-                    characteristics={"Марка": "HiddenOnly"},
+                    characteristics={"Brand": "HiddenOnly"},
                     daily_rate="100.00",
                     hidden=True,
                 ),
                 Car(
                     id="busy-only",
-                    characteristics={"Марка": "BusyOnly"},
+                    characteristics={"Brand": "BusyOnly"},
                     daily_rate="100.00",
                     hidden=False,
                 ),
@@ -190,7 +190,7 @@ def test_casefold_trim_and_full_match(api, brand_cars):
 
 
 def test_brand_requires_exact_key_but_not_on_car_creation(api, brand_cars):
-    """AC-F-098-06: no alias for Модель or lowercase марка; existing cars still list unfiltered."""
+    """AC-F-098-06: no alias for Model or lowercase brand; existing cars still list unfiltered."""
     assert {"no-brand", "lowercase-key"}.issubset(ids(api("GET", "/cars")))
     assert ids(
         api(

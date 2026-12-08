@@ -131,7 +131,7 @@ OP-03 повертає 200 з available=false, а OP-01 — відфільтро
         "dailyRate": "1500.00",
         "billableDays": 2,
         "totalPrice": "3000.00",
-        "currency": "UAH",
+        "currency": "EUR",
         "priceConfirmationToken": "updated-price-confirmation-example"
       }
     }

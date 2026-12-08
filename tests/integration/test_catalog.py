@@ -124,7 +124,7 @@ def test_public_details_hidden_and_unknown(engine):
         "id": "free",
         "characteristics": {"model": "Sport"},
         "dailyRate": "1500.00",
-        "currency": "UAH",
+        "currency": "EUR",
     }
     for car in ('hidden', 'unknown'):
         r = request(engine, "/cars/" + car)

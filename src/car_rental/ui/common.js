@@ -5,28 +5,43 @@ const kyivClock = new Intl.DateTimeFormat("sv-SE", {
   timeZone: "Europe/Kyiv", dateStyle: "short", timeStyle: "short",
 });
 const errorMessages = {
-  FORBIDDEN: "Ваш акаунт не має доступу до цієї дії.",
-  SERVICE_UNAVAILABLE: "Сервіс тимчасово недоступний. Спробуйте пізніше.",
-  EMAIL_ALREADY_EXISTS: "Акаунт із цією електронною поштою вже існує.",
-  INVALID_CREDENTIALS: "Невірна електронна пошта або пароль.",
-  LOGIN_BLOCKED: "Вхід тимчасово заблоковано після невдалих спроб.",
-  CAR_UNAVAILABLE: "Авто недоступне у вибраний період. Змініть дати й розрахуйте вартість ще раз.",
-  ALREADY_CANCELLED: "Бронювання вже скасовано.",
-  CANCELLATION_DEADLINE_PASSED: "Строк скасування бронювання минув.",
-  BOOKING_NOT_CANCELLABLE: "Бронювання вже почалося або завершилося.",
-  CAR_HAS_RELATED_RECORDS: "Авто має пов’язані записи. Його можна приховати з каталогу.",
-  INVALID_CAR_PHOTO: "Виберіть справне зображення JPEG, PNG або WebP.",
-  CAR_PHOTO_TOO_LARGE: "Кожне фото має бути розміром до 5 МБ.",
-  CAR_PHOTOS_CHANGED: "Фото вже змінилися. Відкрийте форму редагування ще раз.",
-  SERVICE_PERIOD_CONFLICT: "Службовий період конфліктує з бронюванням або іншим службовим періодом. Виберіть інші дати.",
-  SERVICE_PERIOD_ALREADY_STARTED: "Службовий період уже почався. Зміни для нього недоступні.",
-  VALIDATION_ERROR: "Перевірте введені дані.",
+  BAD_REQUEST: "The server could not read the request.",
+  AUTHENTICATION_REQUIRED: "Sign in to continue.",
+  FORBIDDEN: "You don't have permission to do this.",
+  NOT_FOUND: "The requested item could not be found.",
+  METHOD_NOT_ALLOWED: "This action is unavailable.",
+  INTERNAL_ERROR: "Something went wrong on the server. Try again later.",
+  SERVICE_UNAVAILABLE: "The service is temporarily unavailable. Try again later.",
+  EMAIL_ALREADY_EXISTS: "An account with this email already exists.",
+  INVALID_CREDENTIALS: "Incorrect email or password.",
+  LOGIN_BLOCKED: "Sign-in is temporarily locked after too many failed attempts.",
+  CAR_UNAVAILABLE: "This car is unavailable for the selected period. Change the dates and get a new quote.",
+  ALREADY_CANCELLED: "This booking is already cancelled.",
+  CANCELLATION_DEADLINE_PASSED: "The cancellation deadline has passed.",
+  BOOKING_NOT_CANCELLABLE: "This booking has already started or ended.",
+  PRICE_CHANGED: "The price has changed. Get a new quote.",
+  CAR_HAS_RELATED_RECORDS: "This car has related records. You can hide it from the catalog.",
+  INVALID_CAR_PHOTO: "Choose a valid JPEG, PNG or WebP image.",
+  CAR_PHOTO_TOO_LARGE: "Each photo must be 5 MB or smaller.",
+  CAR_PHOTOS_CHANGED: "The photos have changed. Reopen the car editor.",
+  SERVICE_PERIOD_CONFLICT: "This service period overlaps a booking or another service period. Choose different dates.",
+  SERVICE_PERIOD_ALREADY_STARTED: "This service period has started and can no longer be changed.",
+  VALIDATION_ERROR: "Check the information you entered.",
 };
 const fieldErrors = {
-  photos: "Перевірте вибрані фото. До одного авто можна додати до 5 фото.",
-  period: "Перевірте дати, години та допустиму тривалість періоду.",
-  currentPassword: "Перевірте поточний пароль.",
-  priceConfirmationToken: "Розрахуйте вартість ще раз.",
+  brand: "Enter a valid brand.",
+  characteristics: "Fill in each characteristic name and value.",
+  credentials: "Enter your email and password.",
+  dailyRate: "Enter a positive daily rate with up to two decimal places.",
+  email: "Enter a valid email address.",
+  photos: "Check the selected photos. You can add up to 5 photos per car.",
+  period: "Check the dates, hours and length of the period.",
+  currentPassword: "Check your current password.",
+  password: "Enter a password with at least 8 characters.",
+  newPassword: "Enter a new password with at least 8 characters.",
+  priceConfirmationToken: "Get a new quote.",
+  profile: "Enter your first name, last name and phone number.",
+  reason: "Enter a reason.",
 };
 
 export function escape(value) {
@@ -46,7 +61,7 @@ export function saveSession(session) {
 
 export class ApiError extends Error {
   constructor(error, retryAfter) {
-    super(error?.message || "Сервер повернув неочікувану відповідь.");
+    super(errorMessages[error?.code] || "The server returned an unexpected response.");
     this.code = error?.code;
     this.details = error?.details;
     this.retryAfter = retryAfter;
@@ -65,7 +80,7 @@ export async function api(path, { method = "GET", body, authenticated = true } =
       method, headers, body: multipart ? body : JSON.stringify(body), cache: "no-store",
     });
   } catch {
-    throw new Error("Не вдалося з’єднатися із сервером. Спробуйте ще раз.");
+    throw new Error("Could not connect to the server. Try again.");
   }
   if (response.status === 204) return;
   const data = await response.json().catch(() => null);
@@ -98,15 +113,15 @@ function hourField(label, name, value = "", required) {
   return `<fieldset class="field">
     <legend>${label}</legend>
     <div class="hour-fields">
-      <input type="date" name="${name}Date" aria-label="${label}, дата" value="${escape(value.slice(0, 10))}" ${required ? "required" : ""}>
-      <select name="${name}Hour" aria-label="${label}, година">${options}</select>
+      <input type="date" name="${name}Date" aria-label="${label}, date" value="${escape(value.slice(0, 10))}" ${required ? "required" : ""}>
+      <select name="${name}Hour" aria-label="${label}, hour">${options}</select>
     </div>
   </fieldset>`;
 }
 
 export function periodFields(period = {}, required = true) {
-  return hourField("Початок", "startsAt", period.startsAt, required)
-    + hourField("Завершення", "endsAt", period.endsAt, required);
+  return hourField("Start", "startsAt", period.startsAt, required)
+    + hourField("End", "endsAt", period.endsAt, required);
 }
 
 export function formValues(form) {
@@ -124,7 +139,7 @@ export function onSubmit(context, form, task) {
 export function readPeriod(values) {
   const { startsAtDate, endsAtDate, startsAtHour, endsAtHour } = values;
   if (Boolean(startsAtDate) !== Boolean(endsAtDate)) {
-    throw new Error("Вкажіть і початок, і завершення періоду.");
+    throw new Error("Enter both a start and an end date.");
   }
   return startsAtDate ? {
     startsAt: `${startsAtDate}T${startsAtHour}`,
@@ -132,7 +147,7 @@ export function readPeriod(values) {
   } : {};
 }
 
-export const kyivHint = '<p class="muted">Час за Києвом. Вибирайте цілі години.</p>';
+export const kyivHint = '<p class="muted">Select whole hours in Kyiv time.</p>';
 
 export function localHour(value) {
   const [day, hour] = value.split("T");
@@ -154,13 +169,13 @@ export function periodText(period) {
 
 export function money(value) {
   const [whole, fraction] = value.split(".");
-  const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
-  return `${grouped}${fraction === "00" ? "" : `,${fraction}`}\u00a0грн`;
+  const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return `€${grouped}${fraction === "00" ? "" : `.${fraction}`}`;
 }
 
 export function carName(car) {
-  const { "Марка": brand, "Модель": model } = car.characteristics;
-  return [brand, model].filter(Boolean).join(" ") || "Автомобіль";
+  const { Brand: brand, Model: model } = car.characteristics;
+  return [brand, model].filter(Boolean).join(" ") || "Car";
 }
 
 export function details(entries) {
@@ -177,17 +192,17 @@ export function notice(element, message = "", kind = "") {
 }
 
 export function errorText(error) {
-  const fields = error.details?.fields?.map(({ field, message }) => fieldErrors[field] || message) ?? [];
-  const retry = error.retryAfter ? ` Повторіть через ${error.retryAfter} с.` : "";
-  return [errorMessages[error.code] || error.message, ...new Set(fields)].join(" ") + retry;
+  const fields = error.details?.fields?.map(({ field }) => fieldErrors[field]).filter(Boolean) ?? [];
+  const retry = error.retryAfter ? ` Try again in ${error.retryAfter} seconds.` : "";
+  return [error.message, ...new Set(fields)].join(" ") + retry;
 }
 
 export function confirmAction(title, message, label, withReason = false) {
   dialogForm.className = "stack";
   dialogForm.innerHTML = `<h2 id="dialog-title">${title}</h2><p>${escape(message)}</p>
-    ${withReason ? '<label class="field">Причина<textarea name="reason" required rows="3"></textarea></label>' : ""}
+    ${withReason ? '<label class="field">Reason<textarea name="reason" required rows="3"></textarea></label>' : ""}
     <div class="actions">
-      <button type="button" class="secondary" autofocus>Назад</button>
+      <button type="button" class="secondary" autofocus>Back</button>
       <button class="danger" value="confirm">${label}</button>
     </div>`;
   dialogForm.querySelector('button[type="button"]').onclick = () => dialog.close();
